@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU BỤNG VÀ PHÚC MẠC</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-red-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // 👇👇👇 HÃY DÁN TOÀN BỘ 150 CÂU HỎI TỪ FILE WORD CỦA BẠN VÀO GIỮA 2 DẤU ` NÀY 👇👇👇
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU BỤNG VÀ PHÚC MẠC
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+ 
+Phần I: Thành Bụng Trước Bên
+1.. Giới hạn, Mốc bề mặt và Phân khu Bụng
+Câu 1. Giới hạn trên của thành bụng trước bên được tạo nên bởi cấu trúc nào sau đây?
+A. Mào chậu và gai chậu trước trên
+B. Mỏm mũi kiếm và bờ sườn dưới
+C. Cơ hoành và các xương sườn 11, 12
+D. Đường trắng và các đường bán nguyệt
+Đáp án: B
+Giải thích: Theo mô tả, giới hạn trên của thành bụng trước bên là mỏm mũi kiếm và bờ sườn dưới, được tạo nên bởi sụn của các xương sườn 7 đến 10. Các cấu trúc khác là giới hạn dưới hoặc các mốc trên bề mặt.
+Câu 2. Dây chằng bẹn là bờ dưới được tạo nên bởi cân của cơ nào?
+A. Cơ chéo bụng trong
+B. Cơ ngang bụng
+C. Cơ thẳng bụng
+D. Cơ chéo bụng ngoài
+Đáp án: D
+Giải thích: Dây chằng bẹn được định nghĩa là bờ dưới của cân cơ chéo bụng ngoài, căng từ gai chậu trước trên tới củ mu. Đây là một mốc giải phẫu quan trọng, là ranh giới giữa thành bụng và đùi.
+Câu 3. Trên phương diện giải phẫu bề mặt, rốn thường nằm ở ngang mức đĩa gian đốt sống nào?
+A. T12 - L1
+B. L1 - L2
+C. L3 - L4
+D. L5 - S1
+Đáp án: C
+Giải thích: Vị trí của rốn có thể biến đổi nhưng thường ở ngang mức đĩa gian các đốt sống thắt lưng III và IV (TLIII và TLIV) ở người không béo phì.
+Câu 4. Đường bán nguyệt là một đường lõm trên bề mặt thành bụng, tương ứng với bờ ngoài của cơ nào?
+A. Cơ chéo bụng ngoài
+B. Cơ chéo bụng trong
+C. Cơ ngang bụng
+D. Cơ thẳng bụng
+Đáp án: D
+Giải thích: Các đường bán nguyệt là những đường lõm cong, tương ứng với bờ ngoài của cơ thẳng bụng, đi từ sụn sườn IX tới củ mu.
+Câu 5. Mặt phẳng qua môn vị KHÔNG đi qua cấu trúc nào sau đây?
+A. Môn vị dạ dày
+B. Rốn thận
+C. Cổ tụy
+D. Rốn
+Đáp án: D
+Giải thích: Mặt phẳng qua môn vị nằm giữa khuyết tĩnh mạch cảnh và bờ trên khớp mu, hoặc giữa khớp mỏm mũi kiếm - ức và rốn, nhưng không nhất thiết đi qua rốn. Nó cắt qua môn vị, đỉnh sụn sườn IX, chỗ nối tá-hỗng tràng, cổ tụy và rốn thận.
+Câu 6. Mặt phẳng dưới sườn được xác định bằng cách đi qua điểm thấp nhất của hai bờ sườn, tương ứng với sụn sườn số mấy?
+A. Sụn sườn VII
+B. Sụn sườn VIII
+C. Sụn sườn IX
+D. Sụn sườn X
+Đáp án: D
+Giải thích: Mặt phẳng dưới sườn đi qua chỗ thấp nhất của hai bờ sườn, được tạo bởi sụn sườn X, và ở ngang mức đốt sống thắt lưng III (TLIII).
+Câu 7. Theo cách phân chia bụng thành 9 vùng, vùng nằm ở trung tâm, xung quanh rốn, được gọi là gì?
+A. Vùng thượng vị
+B. Vùng rốn
+C. Vùng hạ vị
+D. Vùng thắt lưng
+Đáp án: B
+Giải thích: Cách chia 9 vùng bụng bao gồm 3 vùng ở giữa là vùng thượng vị (trên), vùng rốn (giữa), và vùng hạ vị (dưới).
+Câu 8. Hầu hết gan được đối chiếu lên các vùng giải phẫu nào của bụng?
+A. Vùng hạ sườn phải và vùng thượng vị
+B. Vùng thượng vị và vùng hạ sườn trái
+C. Vùng rốn và vùng thắt lưng phải
+D. Vùng hạ sườn phải và vùng hố chậu phải
+Đáp án: A
+Giải thích: Gan nằm ở các vùng hạ sườn phải và thượng vị.
+Câu 9. Một bệnh nhân bị viêm ruột thừa cấp. Ở giai đoạn đầu, cơn đau thường được cảm nhận ở vùng nào trước khi khu trú ở phần tư dưới phải?
+A. Vùng thượng vị
+B. Vùng hạ sườn phải
+C. Vùng quanh rốn
+D. Vùng hố chậu phải
+Đáp án: C
+Giải thích: Đây là một ví dụ lâm sàng kinh điển. Đau của viêm ruột thừa cấp lúc đầu ở vùng quanh rốn (tương ứng vùng rốn), sau đó mới khu trú ở phần tư dưới bên phải (tương ứng vùng hố chậu phải).
+Câu 10. Mặt phẳng gian củ đi qua cấu trúc nào của xương cánh chậu?
+A. Gai chậu trước trên
+B. Mào chậu
+C. Củ của xương cánh chậu
+D. Gai chậu sau trên
+Đáp án: C
+Giải thích: Mặt phẳng gian củ được định nghĩa là mặt phẳng đi qua củ của các xương cánh chậu (củ trên mào chậu), ngang mức thân đốt sống L5.
+Câu 11. Điểm giữa bẹn là trung điểm của đoạn thẳng nối giữa gai chậu trước trên và cấu trúc nào?
+A. Củ mu
+B. Bờ trên khớp mu
+C. Rốn
+D. Mỏm mũi kiếm
+Đáp án: B
+Giải thích: Điểm giữa bẹn được định nghĩa là điểm nằm cách đều giữa gai chậu trước trên và bờ trên khớp mu.
+Câu 12. Để phân chia ổ bụng thành bốn phần tư, người ta sử dụng mặt phẳng dọc giữa và mặt phẳng nào sau đây?
+A. Mặt phẳng dưới sườn
+B. Mặt phẳng qua môn vị
+C. Mặt phẳng gian củ
+D. Mặt phẳng ngang qua rốn
+Đáp án: D
+Giải thích: Cách chia bụng thành bốn phần tư là cách chia đơn giản và phổ biến trong lâm sàng, sử dụng mặt phẳng dọc giữa và mặt phẳng ngang qua rốn.
+Câu 13. Thân và đáy vị của dạ dày chủ yếu nằm ở vùng nào trong 9 vùng bụng?
+A. Vùng thượng vị
+B. Vùng hạ sườn trái
+C. Vùng rốn
+D. Vùng thắt lưng trái
+Đáp án: B
+Giải thích: Thân và đáy vị của dạ dày nằm ở vùng hạ sườn trái.
+Câu 14. Mặt phẳng trên mào, đi qua điểm cao nhất của hai mào chậu, thường cắt qua đốt sống thắt lưng nào?
+A. L2
+B. L3
+C. L4
+D. L5
+Đáp án: C
+Giải thích: Mặt phẳng trên mào đi qua điểm cao nhất của hai mào chậu và cắt qua đốt sống thắt lưng IV (TLIV). Đây là một mốc quan trọng để xác định vị trí chọc dò tủy sống.
+Câu 15. Nếp bẹn là ranh giới giải phẫu bề mặt giữa thành bụng trước và cấu trúc nào?
+A. Vùng bẹn
+B. Vùng mu
+C. Mặt trước đùi
+D. Vùng chậu hông
+Đáp án: C
+Giải thích: Nếp bẹn là một nếp da phủ trên dây chằng bẹn và được mô tả là ranh giới giữa thành bụng trước và mặt trước đùi.
+ 
+1.2. Các lớp của Thành bụng và Bao cơ thẳng bụng
+Câu 16. Ở vùng bụng dưới, ngay trên dây chằng bẹn, mạc nông có thể được chia thành hai lớp là:
+A. Mạc Camper (lớp mỡ) và mạc Scarpa (lớp màng)
+B. Mạc nông và mạc sâu
+C. Mạc ngang và mạc ngoài phúc mạc
+D. Lá trước và lá sau bao cơ thẳng bụng
+Đáp án: A
+Giải thích: Mạc nông của thành bụng ở ngay trên dây chằng bẹn được chia thành hai lớp: lớp mỡ ở nông gọi là mạc Camper và một lớp màng ở sâu gọi là mạc Scarpa.
+Câu 17. Lớp màng ở sâu của mạc nông thành bụng, chứa mô sợi và rất ít mỡ, có tên gọi là gì?
+A. Mạc Colle
+B. Mạc Camper
+C. Mạc Scarpa
+D. Mạc sâu của đùi 
+Đáp án: C
+Giải thích: Lớp màng ở sâu của mạc nông được gọi là mạc Scarpa. Nó có vai trò quan trọng trong việc giữ vững các mối khâu khi đóng da bụng.
+Câu 18. Thứ tự chính xác của ba lớp cơ dẹt ở thành bụng bên, từ nông vào sâu, là gì?
+A. Chéo bụng trong, Chéo bụng ngoài, Ngang bụng
+B. Chéo bụng ngoài, Ngang bụng, Chéo bụng trong
+C. Chéo bụng ngoài, Chéo bụng trong, Ngang bụng
+D. Ngang bụng, Chéo bụng trong, Chéo bụng ngoài
+Đáp án: C
+Giải thích: Ba cơ rộng, dẹt của thành bụng trước bên theo thứ tự từ nông vào sâu là: cơ chéo bụng ngoài, cơ chéo bụng trong và cơ ngang bụng.
+Câu 19. Các thớ cơ của cơ chéo bụng ngoài chạy theo hướng nào?
+A. Lên trên, ra trước và vào trong
+B. Xuống dưới, ra sau và ra ngoài
+C. Ngang ra trước
+D. Xuống dưới, ra trước và vào trong
+Đáp án: D
+Giải thích: Các sợi cơ của cơ chéo bụng ngoài, cơ nông nhất, đi theo hướng xuống dưới, ra trước và vào trong ("tay đút túi quần").
+Câu 20. Đường trắng (linea alba) là một cấu trúc xơ nằm ở đường giữa bụng, được hình thành bởi sự đan xen của cấu trúc nào?
+A. Các sợi cơ của cơ thẳng bụng
+B. Cân của ba cơ dẹt ở hai bên
+C. Mạc ngang và phúc mạc
+D. Các dây chằng rốn
+Đáp án: B
+Giải thích: Đường trắng là một đường đan của cân ba cơ dẹt (chéo ngoài, chéo trong, ngang bụng) ở hai bên, trải dài từ mỏm mũi kiếm tới khớp mu. Đây là một cấu trúc ít mạch máu, thường được chọn làm đường rạch trong phẫu thuật.
+Câu 21. Gân kết hợp, một cấu trúc quan trọng trong phẫu thuật thoát vị bẹn, được tạo nên bởi sự hợp nhất của các sợi dưới cùng của hai cơ nào?
+A. Cơ chéo bụng ngoài và cơ chéo bụng trong
+B. Cơ chéo bụng trong và cơ ngang bụng
+C. Cơ ngang bụng và cơ thẳng bụng
+D. Cơ thẳng bụng và cơ tháp
+Đáp án: B
+Giải thích: Các sợi cơ dưới cùng của cơ chéo bụng trong và cơ ngang bụng hợp lại tạo thành liềm bẹn, và phần trong của liềm này liên tiếp với gân kết hợp, bám vào mào mu và lược xương mu.
+Câu 22. Ở ba phần tư trên của thành bụng, lá sau của bao cơ thẳng bụng được tạo nên bởi cân của các cơ nào?
+A. Cân cơ chéo bụng ngoài và lá trước cân cơ chéo bụng trong
+B. Cân cơ ngang bụng và lá sau cân cơ chéo bụng trong
+C. Chỉ có cân cơ ngang bụng
+D. Cân của cả ba cơ dẹt
+Đáp án: B
+Giải thích: Phía trên đường cung, bao cơ thẳng bụng có lá trước (cân cơ chéo ngoài và lá trước cân cơ chéo trong) và lá sau (cân cơ ngang bụng và lá sau cân cơ chéo trong).
+Câu 23. Dưới đường cung, thành sau của bao cơ thẳng bụng bị khuyết. Sự thay đổi cấu trúc này là do cân của cả ba cơ dẹt đều di chuyển đến vị trí nào so với cơ thẳng bụng?
+A. Đi ra sau cơ thẳng bụng
+B. Đi ra trước cơ thẳng bụng
+C. Hòa vào đường trắng ở bờ ngoài cơ thẳng bụng
+D. Biến mất hoàn toàn
+Đáp án: B
+Giải thích: Sự hình thành đường cung đánh dấu sự thay đổi cấu trúc của bao cơ thẳng bụng. Ở phần tư dưới cơ thẳng bụng, cân của cả ba cơ dẹt (chéo ngoài, chéo trong, ngang bụng) đều đi ra trước cơ thẳng bụng, làm cho lá sau của bao cơ bị khuyết, chỉ còn lại mạc ngang và phúc mạc.
+Câu 24. Chức năng chính của cơ thẳng bụng khi co hai bên là gì?
+A. Xoay thân
+B. Nghiêng bên cột sống
+C. Gấp thân và làm căng thành bụng trước
+D. Duỗi thân
+Đáp án: C
+Giải thích: Cơ thẳng bụng là cơ gấp thân chính, đồng thời nó cũng làm căng thành bụng trước, góp phần làm tăng áp lực trong ổ bụng.
+Câu 25. Mạc ngang là một lớp mạc mỏng, nằm ngay phía sau (sâu hơn) cơ nào?
+A. Cơ chéo bụng ngoài
+B. Cơ chéo bụng trong
+C. Cơ thẳng bụng
+D. Cơ ngang bụng
+Đáp án: D
+Giải thích: Mạc ngang là lớp mạc trong mờ phủ mặt trong (mặt sâu) của cơ và cân cơ ngang bụng.
+Câu 26. Nếp rốn ngoài được đội lên bởi cấu trúc mạch máu nào?
+A. Động mạch thượng vị trên
+B. Động mạch thượng vị dưới
+C. Động mạch rốn bị tắc (dây chằng rốn trong)
+D. Tĩnh mạch cạnh rốn
+Đáp án: B
+Giải thích: Có 5 nếp rốn ở mặt trong thành bụng trước dưới. Hai nếp rốn ngoài ở hai bên được đội lên bởi động mạch thượng vị dưới.
+Câu 27. Dây chằng tròn của gan, di tích của tĩnh mạch rốn, nằm trong bờ tự do của cấu trúc phúc mạc nào?
+A. Mạc nối lớn
+B. Mạc nối nhỏ
+C. Dây chằng liềm
+D. Dây chằng vành
+Đáp án: C
+Giải thích: Dây chằng liềm là tấm phúc mạc treo gan vào cơ hoành và thành bụng trước. Bờ tự do của nó, đi từ rốn tới gan, chứa dây chằng tròn.
+Câu 28. Ở người trưởng thành, dây chằng rốn giữa là di tích của cấu trúc nào trong thời kỳ phôi thai?
+A. Ống niệu rốn 
+B. Động mạch rốn
+C. Tĩnh mạch rốn
+D. Ống noãn hoàng
+Đáp án: A
+Giải thích: Nếp rốn giữa nằm trên đường giữa, do dây chằng rốn giữa đội lên. Dây chằng rốn giữa chính là di tích của ống niệu rốn từ thời kỳ thai.
+Câu 29. Khi đóng vết mổ ở thành bụng, tại sao việc khâu qua lớp màng của mạc nông (mạc Scarpa) lại quan trọng?
+A. Để giảm chảy máu
+B. Để nút khâu được chắc chắn
+C. Để tránh tổn thương thần kinh
+D. Để kích thích liền sẹo
+Đáp án: B
+Giải thích: Tài liệu ghi rõ rằng mạc Scarpa chứa mô sợi, do đó "cần khâu qua lớp màng của mạc nông để nút khâu được chắc". Điều này giúp vết mổ vững chắc hơn và giảm nguy cơ toác vết mổ.
+Câu 30. Cấu trúc nào sau đây có các đường gân cắt ngang chia cơ thành nhiều bụng cơ?
+A. Cơ chéo bụng ngoài
+B. Cơ chéo bụng trong
+C. Cơ thẳng bụng
+D. Cơ ngang bụng
+Đáp án: C
+Giải thích: Cơ thẳng bụng bao gồm một số bụng cơ được ngăn cách với nhau bằng các đường gân cắt ngang, tạo nên hình ảnh "6 múi" ở người có cơ bắp phát triển.
+ 
+1.3. Mạch máu và Thần kinh Thành bụng
+Câu 31. Các thần kinh gian sườn và thần kinh dưới sườn chi phối thành bụng trước bên chạy giữa hai lớp cơ nào?
+A. Cơ chéo bụng ngoài và cơ chéo bụng trong
+B. Cơ chéo bụng trong và cơ ngang bụng
+C. Cơ ngang bụng và mạc ngang
+D. Da và cơ chéo bụng ngoài
+Đáp án: B
+Giải thích: Các thần kinh chi phối thành bụng trước bên, bao gồm các thần kinh gian sườn 7-11, thần kinh dưới sườn, và các thần kinh chậu bẹn, chậu hạ vị, đều đi từ sau ra trước trong một mặt phẳng nằm giữa cơ chéo bụng trong và cơ ngang bụng.
+Câu 32. Một phẫu thuật viên cần rạch một đường vào ổ bụng. Để giảm thiểu tổn thương thần kinh chi phối cơ thẳng bụng và các mạch máu lớn, đường rạch nào được xem là an toàn nhất?
+A. Đường rạch ngang qua cơ thẳng bụng
+B. Đường rạch dọc theo bờ ngoài cơ thẳng bụng
+C. Đường rạch giữa bụng (qua đường trắng)
+D. Đường rạch dưới sườn
+Đáp án: C
+Giải thích: Đường trắng là một cấu trúc vô mạch và không có thần kinh đi qua. Do đó, đường rạch giữa bụng "hoàn toàn không cắt qua các thần kinh" và ít chảy máu, là lựa chọn ưu tiên trong nhiều phẫu thuật. Rạch dọc bờ ngoài cơ thẳng bụng sẽ cắt các nhánh thần kinh đi vào cơ.
+Câu 33. Động mạch thượng vị dưới là một nhánh của động mạch nào?
+A. Động mạch đùi
+B. Động mạch chậu trong
+C. Động mạch chậu ngoài
+D. Động mạch chủ bụng
+Đáp án: C
+Giải thích: Động mạch thượng vị dưới là một nhánh quan trọng cấp máu cho thành bụng trước và là mốc giải phẫu của vùng bẹn. Nó tách ra từ động mạch chậu ngoài, ngay phía trên dây chằng bẹn.
+Câu 34. Động mạch thượng vị trên là một trong hai nhánh tận của động mạch nào?
+A. Động mạch nách
+B. Động mạch dưới đòn
+C. Động mạch ngực trong
+D. Động mạch gian sườn trên cùng
+Đáp án: C
+Giải thích: Động mạch ngực trong chạy xuống sau các sụn sườn, khi đến khoang gian sườn 6 thì chia thành hai nhánh tận là động mạch cơ hoành và động mạch thượng vị trên. Động mạch thượng vị trên đi vào bao cơ thẳng bụng để cấp máu cho cơ này.
+Câu 35. Sự tiếp nối mạch máu quan trọng giữa hệ thống động mạch dưới đòn và hệ thống động mạch chậu ngoài xảy ra ở đâu trên thành bụng trước?
+A. Trong mạc nông, quanh rốn
+B. Giữa cơ chéo trong và cơ ngang bụng
+C. Trong bao cơ thẳng bụng
+D. Dọc theo dây chằng bẹn
+Đáp án: C
+Giải thích: Động mạch thượng vị trên (từ hệ dưới đòn -> ngực trong) và động mạch thượng vị dưới (từ hệ chậu ngoài) đi vào bao cơ thẳng bụng và tiếp nối với nhau ở trong đó, tạo ra một vòng nối quan trọng.
+Câu 36. Động mạch mũ chậu sâu sau khi xuyên qua cơ ngang bụng, sẽ đi lên giữa hai lớp cơ nào?
+A. Cơ ngang bụng và cơ chéo bụng trong
+B. Cơ chéo bụng trong và cơ chéo bụng ngoài
+C. Cơ thẳng bụng và lá sau bao cơ
+D. Cơ thắt lưng và cơ chậu
+Đáp án: A
+Giải thích: Động mạch mũ chậu sâu, nhánh của động mạch chậu ngoài, sau khi đi dọc dây chằng bẹn, nó xuyên qua cơ ngang bụng và có nhánh lên đi lên giữa cơ ngang bụng và cơ chéo bụng trong.
+Câu 37. Tĩnh mạch nào sau đây trên thành bụng nông dẫn lưu máu về tĩnh mạch cửa của gan?
+A. Tĩnh mạch thượng vị nông
+B. Tĩnh mạch ngực thượng vị
+C. Tĩnh mạch mũ chậu nông
+D. Tĩnh mạch cạnh rốn
+Đáp án: D
+Giải thích: Các tĩnh mạch cạnh rốn đi theo dây chằng tròn của gan để đổ về tĩnh mạch cửa. Các tĩnh mạch còn lại (thượng vị nông, ngực thượng vị) đổ về hệ tĩnh mạch chủ (qua tĩnh mạch đùi và tĩnh mạch nách).
+Câu 38. Một bệnh nhân bị xơ gan có dấu hiệu "tuần hoàn bàng hệ" kiểu đầu sứa quanh rốn. Hiện tượng này là do sự tăng áp lực trong tĩnh mạch cửa làm giãn mạng lưới tĩnh mạch nối giữa hệ cửa và hệ chủ. Tĩnh mạch nào đóng vai trò trung tâm trong sự nối thông này?
+A. Tĩnh mạch thượng vị dưới
+B. Tĩnh mạch ngực thượng vị
+C. Tĩnh mạch cạnh rốn
+D. Tĩnh mạch gian sườn
+Đáp án: C
+Giải thích: Tăng áp lực tĩnh mạch cửa làm máu chảy ngược từ tĩnh mạch cửa qua các tĩnh mạch cạnh rốn (hệ cửa) đến các tĩnh mạch nông quanh rốn như tĩnh mạch thượng vị nông và ngực thượng vị (hệ chủ), gây giãn các tĩnh mạch này và tạo nên hình ảnh tuần hoàn bàng hệ.
+Câu 39. Thần kinh chậu-bẹn (L1) chi phối cảm giác cho da ở vùng nào sau đây?
+A. Vùng rốn
+B. Vùng thượng vị
+C. Phần trên trong của đùi và phần trước của bìu/môi lớn
+D. Vùng thắt lưng
+Đáp án: C
+Giải thích: Nhánh bìu/môi trước của thần kinh chậu-bẹn chi phối cảm giác cho da ở phần trên trong đùi, gốc dương vật và phần trước bìu (ở nam) hoặc gò mu và môi lớn (ở nữ).
+Câu 40. Động mạch thượng vị nông là một nhánh tách ra từ động mạch nào?
+A. Động mạch chậu ngoài
+B. Động mạch thượng vị dưới
+C. Động mạch đùi
+D. Động mạch thẹn ngoài sâu
+Đáp án: C
+Giải thích: Động mạch thượng vị nông là một trong các nhánh nông của động mạch đùi, tách ra ngay dưới dây chằng bẹn và chạy lên trong mô dưới da về phía rốn.
+ 
+Phần II: Vùng Bẹn và Thoát vị
+2.. Giải phẫu Ống bẹn
+Câu 41. Thành trên (trần) của ống bẹn được tạo nên chủ yếu bởi cấu trúc nào?
+A. Dây chằng bẹn
+B. Cân cơ chéo bụng ngoài
+C. Liềm bẹn (sợi cung của cơ chéo trong và cơ ngang bụng)
+D. Mạc ngang
+Đáp án: C
+Giải thích: Thành trên của ống bẹn được tạo bởi những sợi dưới hình cung của cơ chéo bụng trong và cơ ngang bụng, gọi chung là liềm bẹn. Cấu trúc này bắt chéo phía trên thừng tinh.
+Câu 42. Thành sau của ống bẹn được tạo nên chủ yếu bởi cấu trúc nào?
+A. Mạc ngang
+B. Cơ thẳng bụng
+C. Cân cơ chéo bụng ngoài
+D. Cơ chéo bụng trong
+Đáp án: A
+Giải thích: Thành sau của ống bẹn được tạo nên bởi mạc ngang, được tăng cường ở phía trong bởi gân kết hợp. Đây là thành yếu nhất và là nơi xảy ra thoát vị trực tiếp.
+Câu 43. Lỗ bẹn sâu là một khiếm khuyết hay chỗ lõm vào của cấu trúc nào?
+A. Cân cơ chéo bụng ngoài
+B. Cân cơ chéo bụng trong
+C. Mạc ngang
+D. Phúc mạc thành
+Đáp án: C
+Giải thích: Lỗ bẹn sâu được định nghĩa là một chỗ hơi lõm xuống của mạc ngang, là nơi các thành phần của thừng tinh bắt đầu đi vào ống bẹn từ trong ổ bụng.
+Câu 44. Lỗ bẹn nông là một lỗ hình tam giác nằm trong cân của cơ nào?
+A. Cơ chéo bụng ngoài
+B. Cơ chéo bụng trong
+C. Cơ ngang bụng
+D. Cơ thẳng bụng
+Đáp án: A
+Giải thích: Lỗ bẹn nông là một khe hở ở phần cân của cơ chéo bụng ngoài, nằm ngay trên ngoài củ mu. Nó được giới hạn bởi trụ trong và trụ ngoài của cân cơ này.
+Câu 45. Vị trí của lỗ bẹn sâu có liên quan như thế nào với động mạch thượng vị dưới?
+A. Nằm ở phía trong động mạch
+B. Nằm ở phía ngoài động mạch
+C. Nằm ở phía trước động mạch
+D. Nằm ở phía sau động mạch
+Đáp án: B
+Giải thích: Lỗ bẹn sâu nằm ở mạc ngang, ngay bên ngoài động mạch thượng vị dưới. Đây là một mốc giải phẫu cực kỳ quan trọng để phân biệt thoát vị bẹn gián tiếp (đi qua lỗ bẹn sâu) và trực tiếp.
+Câu 46. Dây chằng khuyết là phần quặt ra sau và xuống dưới của cấu trúc nào để bám vào lược xương mu?
+A. Dây chằng bẹn
+B. Gân kết hợp
+C. Cân cơ chéo bụng trong
+D. Mạc ngang
+Đáp án: A
+Giải thích: Dây chằng bẹn không chỉ là một dải băng mà phần trong của nó còn quặt ra sau và xuống dưới để tạo thành dây chằng khuyết, bám vào lược xương mu và tạo nên bờ trong của vòng đùi.
+Câu 47. Gân kết hợp đi xuống ở sau lỗ bẹn nông để bám vào đâu?
+A. Gai chậu trước trên
+B. Củ mu và mào mu
+C. Mào mu và lược xương mu
+D. Khớp mu
+Đáp án: C
+Giải thích: Gân kết hợp, được tạo bởi cơ chéo trong và cơ ngang bụng, đi xuống để bám vào mào mu và lược xương mu, qua đó tăng cường cho thành sau của ống bẹn ở phía trong.
+Câu 48. Ở nam giới, ống bẹn chứa cấu trúc chính nào sau đây?
+A. Dây chằng tròn tử cung
+B. Thừng tinh
+C. Động mạch và tĩnh mạch đùi
+D. Thần kinh bịt
+Đáp án: B
+Giải thích: Ống bẹn là đường đi của thừng tinh ở nam giới, chứa ống dẫn tinh, các mạch máu, thần kinh và bạch huyết của tinh hoàn.
+Câu 49. Ở nữ giới, ống bẹn chứa cấu trúc nào sau đây?
+A. Dây chằng tròn tử cung
+B. Vòi tử cung
+C. Dây chằng buồng trứng
+D. Niệu quản
+Đáp án: A
+Giải thích: Ở nữ giới, cấu trúc tương ứng với thừng tinh đi trong ống bẹn là dây chằng tròn của tử cung.
+Câu 50. Khi ho hoặc rặn làm tăng áp lực ổ bụng, cơ chế "màn trập" giúp bảo vệ ống bẹn. Cơ chế này bao gồm việc liềm bẹn đi xuống và ép thành trước vào thành sau. Liềm bẹn được tạo bởi cơ nào?
+A. Cơ chéo bụng ngoài và cơ thẳng bụng
+B. Cơ chéo bụng trong và cơ ngang bụng
+C. Cơ thẳng bụng và cơ tháp
+D. Chỉ có cơ chéo bụng trong
+Đáp án: B
+Giải thích: Sự co của các cơ chéo bụng trong và ngang bụng làm cho liềm bẹn (thành trên) đi xuống, ép sát vào dây chằng bẹn (thành dưới), đồng thời làm hẹp ống bẹn và tăng cường sức chống đỡ, hoạt động như một màn trập.
+Câu 51. Dây chằng bẹn phản chiếu là các sợi từ trụ ngoài quặt lên và vào trong, bám vào đường trắng, giúp tăng cường cho phần nào của ống bẹn?
+A. Thành trước, gần lỗ bẹn sâu
+B. Thành sau, gần lỗ bẹn nông
+C. Thành trên (trần)
+D. Thành dưới (nền)
+Đáp án: B
+Giải thích: Dây chằng bẹn phản chiếu đi từ củ mu quặt lên ở sau trụ trong và bám vào đường trắng. Nó nằm ở ngang mức lỗ bẹn nông và giúp tăng cường cho thành sau tại vị trí này.
+Câu 52. Hố bẹn trong là vùng lõm của phúc mạc nằm giữa hai nếp phúc mạc nào?
+A. Nếp rốn giữa và nếp rốn trong
+B. Nếp rốn trong và nếp rốn ngoài
+C. Nếp rốn ngoài và dây chằng bẹn
+D. Nếp rốn giữa và nếp rốn ngoài
+Đáp án: B
+Giải thích: Thành sau ống bẹn có 3 hố phúc mạc. Hố bẹn trong, nơi xảy ra thoát vị trực tiếp, nằm giữa nếp rốn trong (do thừng động mạch rốn đội lên) và nếp rốn ngoài (do động mạch thượng vị dưới đội lên).
+Câu 53. Hố bẹn ngoài trên phúc mạc thành tương ứng với vị trí của cấu trúc giải phẫu nào?
+A. Lỗ bẹn nông
+B. Lỗ bẹn sâu
+C. Vòng đùi
+D. Gân kết hợp
+Đáp án: B
+Giải thích: Hố bẹn ngoài nằm ở phía ngoài nếp rốn ngoài (chứa động mạch thượng vị dưới). Vị trí này tương ứng chính xác với lỗ bẹn sâu ở mạc ngang, là nơi bắt đầu của thoát vị bẹn gián tiếp.
+Câu 54. Điểm trung tâm của lỗ bẹn nông nằm ở vị trí nào?
+A. Phía trên gai chậu trước trên
+B. Phía trên củ mu
+C. Ở điểm giữa dây chằng bẹn
+D. Phía ngoài động mạch đùi
+Đáp án: B
+Giải thích: Lỗ bẹn nông nằm ở cân cơ chéo bụng ngoài, và điểm trung tâm của nó được xác định là nằm ngay phía trên củ mu.
+Câu 55. Chiều dài trung bình của ống bẹn ở người trưởng thành là khoảng bao nhiêu?
+A. 1-2 cm
+B. 4-5 cm
+C. 8-10 cm
+D. 12-15 cm
+Đáp án: B
+Giải thích: Ống bẹn là một khe dài khoảng 4-5 cm, chạy chếch xuống dưới và vào trong, nằm ngay trên nửa trong của dây chằng bẹn.
+ 
+2.2. Thoát vị bẹn (Ca lâm sàng)
+Câu 56. Một bé trai 3 tuổi có khối phồng ở vùng bẹn phải, xuống đến bìu. Khi phẫu thuật, bác sĩ xác định khối thoát vị đi qua lỗ bẹn sâu và nằm ở phía ngoài của động mạch thượng vị dưới. Chẩn đoán chính xác nhất là gì?
+A. Thoát vị bẹn trực tiếp
+B. Thoát vị bẹn gián tiếp
+C. Thoát vị đùi
+D. Nang nước thừng tinh
+Đáp án: B
+Giải thích: Đây là một ca lâm sàng điển hình của thoát vị bẹn gián tiếp. Đặc điểm nhận dạng chính là: xảy ra ở trẻ nhỏ (thường do bẩm sinh), khối thoát vị đi qua lỗ bẹn sâu và nằm ngoài động mạch thượng vị dưới.
+Câu 57. Nguyên nhân bẩm sinh phổ biến nhất gây ra thoát vị bẹn gián tiếp ở trẻ trai là gì?
+A. Yếu thành bụng sau
+B. Tăng áp lực ổ bụng mãn tính
+C. Sự không tịt lại của mỏm bọc phúc mạc 
+D. Khiếm khuyết của gân kết hợp
+Đáp án: C
+Giải thích: Phần lớn các trường hợp thoát vị bẹn gián tiếp là do bẩm sinh, xảy ra khi mỏm bọc phúc mạc, một túi phúc mạc đi cùng tinh hoàn xuống bìu, không bịt lại sau sinh, tạo ra một đường đi sẵn có cho các tạng trong ổ bụng chui vào.
+Câu 58. Do đi theo đường đi của thừng tinh, khối thoát vị bẹn gián tiếp được bao bọc bởi bao nhiêu lớp vỏ có nguồn gốc từ các lớp của thành bụng?
+A. Một lớp (phúc mạc)
+B. Hai lớp (phúc mạc và mạc ngang)
+C. Ba lớp (phúc mạc, mạc ngang, và cân cơ)
+D. Không có lớp vỏ nào
+Đáp án: C
+Giải thích: Khối thoát vị gián tiếp đi vào trong thừng tinh nên được bao bọc bởi cả ba lớp vỏ của thừng tinh, vốn có nguồn gốc từ mạc ngang (mạc tinh trong), cơ chéo trong (cơ bìu và mạc cơ bìu), và cân cơ chéo ngoài (mạc tinh ngoài).
+Câu 59. Loại thoát vị bẹn nào chiếm tỷ lệ cao nhất trong tất cả các loại thoát vị bẹn?
+A. Thoát vị trực tiếp
+B. Thoát vị gián tiếp
+C. Thoát vị đùi
+D. Thoát vị bịt
+Đáp án: B
+Giải thích: Thoát vị bẹn gián tiếp là loại phổ biến nhất, chiếm tới 3/4 các trường hợp thoát vị bẹn.
+Câu 60. Một người đàn ông 65 tuổi, thợ hồ, đến khám vì khối phồng ở bẹn trái. Khi phẫu thuật, khối thoát vị được xác định nằm ở phía trong so với động mạch thượng vị dưới và chui qua thành bụng sau. Đây là loại thoát vị gì?
+A. Thoát vị bẹn gián tiếp
+B. Thoát vị bẹn trực tiếp
+C. Thoát vị đùi
+D. Tràn dịch màng tinh hoàn
+Đáp án: B
+Giải thích: Đây là ca lâm sàng điển hình của thoát vị bẹn trực tiếp. Đặc điểm nhận dạng là: xảy ra ở người lớn tuổi, có yếu tố tăng áp lực ổ bụng (nghề nghiệp), và quan trọng nhất là khối thoát vị nằm ở phía trong động mạch thượng vị dưới, chui qua vùng yếu của thành sau (tam giác Hesselbach).
+Câu 61. Tam giác bẹn (tam giác Hesselbach), nơi xảy ra thoát vị bẹn trực tiếp, được giới hạn bởi các cấu trúc nào sau đây?
+A. Bờ ngoài cơ thẳng bụng, dây chằng bẹn, và động mạch thượng vị dưới
+B. Bờ trong cơ thẳng bụng, dây chằng bẹn, và động mạch thượng vị trên
+C. Liềm bẹn, dây chằng bẹn, và động mạch đùi
+D. Dây chằng lược, dây chằng bẹn, và tĩnh mạch đùi
+Đáp án: A
+Giải thích: Tam giác bẹn được giới hạn bởi dây chằng bẹn ở dưới, bờ ngoài cơ thẳng bụng ở trong, và động mạch thượng vị dưới ở ngoài (bên).
+Câu 62. Thoát vị bẹn trực tiếp thường xảy ra ở nhóm đối tượng nào?
+A. Trẻ sơ sinh nữ
+B. Trẻ em trai
+C. Phụ nữ trẻ
+D. Nam giới cao tuổi
+Đáp án: D
+Giải thích: Thoát vị bẹn trực tiếp là loại thoát vị mắc phải, do sự suy yếu của thành bụng theo thời gian. Do đó, nó hay gặp ở nam giới cao tuổi, đặc biệt là những người có yếu tố làm tăng áp lực ổ bụng kéo dài.
+Câu 63. Cấu trúc giải phẫu nào được xem là "ngôi sao phương Bắc" trong phẫu thuật vùng bẹn, giúp phân biệt một cách chắc chắn giữa thoát vị trực tiếp và gián tiếp?
+A. Dây chằng bẹn
+B. Gân kết hợp
+C. Động mạch thượng vị dưới
+D. Thừng tinh
+Đáp án: C
+Giải thích: Mối liên quan của cổ túi thoát vị với động mạch thượng vị dưới là yếu tố quyết định để phân loại thoát vị bẹn. Gián tiếp: ngoài động mạch; trực tiếp: trong động mạch. Đây là mốc giải phẫu không thay đổi và quan trọng nhất.
+Câu 64. Nang nước thừng tinh là tình trạng tích tụ dịch trong một đoạn của mỏm bọc phúc mạc. Nó xảy ra khi:
+A. Toàn bộ mỏm bọc không tịt lại
+B. Chỉ đoạn gần của mỏm bọc không tịt lại
+C. Chỉ đoạn giữa của mỏm bọc không tịt lại, trong khi hai đầu đã bịt kín
+D. Mỏm bọc tịt lại hoàn toàn
+Đáp án: C
+Giải thích: Nếu chỉ có đoạn giữa của mỏm bọc phúc mạc không tịt lại trong khi đoạn gần (thông với ổ bụng) và đoạn xa đã bịt kín, dịch có thể tích tụ trong đoạn này và tạo thành một nang nước thừng tinh.
+Câu 65. Thoát vị bẹn trực tiếp xảy ra khi tạng trong ổ bụng chui qua hố phúc mạc nào?
+A. Hố bẹn ngoài
+B. Hố bẹn trong
+C. Hố trên bàng quang
+D. Hố đùi
+Đáp án: B
+Giải thích: Hố bẹn trong (nằm giữa nếp rốn trong và ngoài) tương ứng với tam giác Hesselbach ở thành bụng sau. Đây là nơi xảy ra thoát vị bẹn trực tiếp.
+Câu 66. Thoát vị bẹn gián tiếp xảy ra khi tạng trong ổ bụng chui qua hố phúc mạc nào?
+A. Hố bẹn ngoài
+B. Hố bẹn trong
+C. Hố trên bàng quang
+D. Hố đùi
+Đáp án: A
+Giải thích: Hố bẹn ngoài (nằm ngoài nếp rốn ngoài) tương ứng với vị trí của lỗ bẹn sâu. Đây là nơi bắt đầu của thoát vị bẹn gián tiếp.
+Câu 67. Khi thăm khám một khối phồng ở bẹn, bác sĩ đưa ngón tay vào ống bẹn qua lỗ bẹn nông. Nếu khi bệnh nhân ho, khối phồng chạm vào đầu ngón tay (hướng từ sau ra trước), đây là dấu hiệu gợi ý loại thoát vị nào?
+A. Thoát vị trực tiếp
+B. Thoát vị gián tiếp
+C. Thoát vị đùi
+D. Không thể xác định
+Đáp án: A
+Giải thích: Thoát vị trực tiếp chui thẳng ra trước qua thành sau yếu, do đó khi thăm khám, nó sẽ chạm vào đầu ngón tay. Ngược lại, thoát vị gián tiếp đi chếch từ ngoài vào trong theo ống bẹn, nên sẽ chạm vào đỉnh ngón tay.
+Câu 68. Nếu một khối thoát vị trực tiếp đi xuyên qua gân kết hợp, vỏ bao quanh đầu khối thoát vị sẽ có thêm các sợi của cấu trúc nào?
+A. Mạc ngang
+B. Phúc mạc
+C. Gân kết hợp
+D. Cân cơ chéo bụng ngoài
+Đáp án: C
+Giải thích: Nếu khối thoát vị đi qua gân kết hợp, vỏ bao quanh đầu khối thoát vị sẽ có thêm các sợi của gân kết hợp.
+Câu 69. Tỷ lệ thoát vị bẹn bẩm sinh ở trẻ nữ so với trẻ nam là khoảng:
+A. 1/5
+B. 1/10
+C. 1/20
+D. Bằng nhau
+Đáp án: C
+Giải thích: Mặc dù nữ cũng có tình trạng còn tồn tại mỏm bọc (ống Nuck), nhưng tỷ lệ thoát vị bẩm sinh ở trẻ nữ chỉ bằng 1/20 so với trẻ nam.
+Câu 70. Khối thoát vị bẹn trực tiếp, khi chui ra khỏi thành bụng sau, sẽ đẩy những lớp nào đi trước nó?
+A. Chỉ có phúc mạc
+B. Phúc mạc và mạc ngang
+C. Phúc mạc, mạc ngang và gân kết hợp
+D. Cả ba lớp cân cơ
+Đáp án: B
+Giải thích: Thoát vị trực tiếp đi ngoài gân kết hợp sẽ đẩy mạc ngang và phúc mạc đi trước nó để chui ra ngoài qua lỗ bẹn nông.
+ 
+Phần III: Giải phẫu Phúc mạc và các Cấu trúc liên quan
+3.. Các khái niệm đại cương và Phân loại tạng
+Câu 71. Ở nữ giới, ổ phúc mạc là một khoang hở, thông với môi trường bên ngoài một cách gián tiếp qua cấu trúc nào?
+A. Niệu đạo
+B. Trực tràng
+C. Các lỗ bụng của vòi tử cung
+D. Âm đạo
+Đáp án: C
+Giải thích: Không giống như ở nam giới là một túi kín, ổ phúc mạc ở nữ giới thông với lòng tử cung và âm đạo qua các lỗ bụng của vòi tử cung. Điều này tạo ra một con đường tiềm tàng cho nhiễm trùng đi từ ngoài vào ổ phúc mạc.
+Câu 72. Tạng nào sau đây được phân loại là tạng TRONG phúc mạc ?
+A. Thận
+B. Tụy
+C. Hỗng tràng
+D. Bàng quang
+Đáp án: C
+Giải thích: Tạng trong phúc mạc là tạng được phúc mạc bao bọc gần như hoàn toàn và được treo vào thành bụng bởi mạc treo, giúp chúng di động. Hỗng tràng, hồi tràng, dạ dày, đại tràng ngang là các ví dụ điển hình. Thận, tụy, bàng quang là các tạng ngoài phúc mạc.
+Câu 73. Tạng nào sau đây được phân loại là tạng SAU phúc mạc?
+A. Dạ dày
+B. Gan
+C. Lách
+D. Thận
+Đáp án: D
+Giải thích: Tạng sau phúc mạc (một dạng của tạng ngoài phúc mạc) là tạng nằm trên thành bụng sau và chỉ được phúc mạc che phủ ở mặt trước. Thận, niệu quản, động mạch chủ, tĩnh mạch chủ dưới là các ví dụ điển hình.
+Câu 74. Đặc điểm giải phẫu cơ bản để phân biệt một tạng là "trong phúc mạc" hay "ngoài phúc mạc" là gì?
+A. Vị trí của tạng trong ổ bụng
+B. Chức năng của tạng
+C. Sự hiện diện của một mạc treo
+D. Nguồn cấp máu của tạng
+Đáp án: C
+Giải thích: Sự khác biệt cốt lõi nằm ở mối liên quan với phúc mạc. Tạng trong phúc mạc được treo bởi một mạc treo, cho phép nó di động. Tạng ngoài phúc mạc thì cố định vào thành bụng và không có mạc treo.
+Câu 75. Lớp tế bào dẹt, đơn lớp, lót bề mặt của phúc mạc được gọi là gì?
+A. Trung mô 
+B. Nội mô 
+C. Biểu mô trụ
+D. Biểu mô vảy
+Đáp án: A
+Giải thích: Phúc mạc về bản chất là một lá thanh mạc, được cấu tạo bởi một lớp đơn các tế bào trung mô dẹt. Lớp tế bào này giúp bề mặt trơn nhẵn, giảm ma sát.
+Câu 76. Khoang dưới phúc mạc là khoang tiềm tàng nằm ở đâu?
+A. Giữa phúc mạc thành và phúc mạc tạng
+B. Giữa các lá của phúc mạc trung gian (mạc treo, mạc nối)
+C. Giữa mạc ngang và phúc mạc thành
+D. Giữa da và cơ thành bụng
+Đáp án: B
+Giải thích: Khoang dưới phúc mạc là khoang nằm giữa hai lá của các cấu trúc phúc mạc trung gian (mạc treo, mạc nối, dây chằng) và chứa các mạch máu, thần kinh đi đến tạng.
+Câu 77. Dây chằng liềm và mạc nối nhỏ có chung nguồn gốc từ cấu trúc nào trong thời kỳ phôi thai?
+A. Mạc treo lưng
+B. Mạc treo bụng
+C. Nếp niệu-sinh dục
+D. Màng ruột nguyên thủy
+Đáp án: B
+Giải thích: Trong thời kỳ phôi, gan phát triển trong mạc treo bụng. Sự phát triển này chia mạc treo bụng thành hai phần: phần nối gan với thành bụng trước là dây chằng liềm, và phần nối gan với dạ dày là mạc nối nhỏ.
+Câu 78. Mạc nối lớn, dây chằng vị-lách và dây chằng lách-thận đều có nguồn gốc từ cấu trúc phôi thai nào?
+A. Mạc treo lưng
+B. Mạc treo bụng
+C. Dây chằng liềm
+D. Mạc treo ruột non
+Đáp án: A
+Giải thích: Tất cả các cấu trúc này đều là dẫn xuất của mạc treo lưng. Sự phát triển và xoay của dạ dày, cùng với sự xuất hiện của lách trong mạc treo lưng, đã tạo ra các cấu trúc phức tạp này ở người trưởng thành.
+Câu 79. Trong ổ bụng, cơ quan nào là duy nhất nằm thực sự "trong" ổ phúc mạc (tức là không được phúc mạc tạng bao bọc)?
+A. Gan
+B. Lách
+C. Buồng trứng
+D. Ruột thừa
+Đáp án: C
+Giải thích: Buồng trứng là một cơ quan đặc biệt. Nó được treo vào thành chậu hông nhưng bề mặt của nó không được phúc mạc tạng che phủ, do đó noãn có thể phóng trực tiếp vào ổ phúc mạc. Vì vậy, nó được xem là cơ quan duy nhất nằm trong ổ phúc mạc.
+Câu 80. "Rễ mạc treo" được định nghĩa là gì?
+A. Bờ tự do của mạc treo bám vào ruột
+B. Nơi mạc treo bám vào thành bụng sau
+C. Phần dày nhất của mạc treo
+D. Nơi các mạch máu đi vào mạc treo
+Đáp án: B
+Giải thích: Rễ mạc treo là đường mà tại đó tấm phúc mạc trung gian (mạc treo) lật lên từ phúc mạc thành để bọc lấy tạng. Đây là nơi mạc treo được cố định vào thành bụng sau.
+Câu 81. Mô ngoài phúc mạc là lớp mô liên kết lỏng lẻo nằm giữa mạc ngang và phúc mạc thành. Đặc điểm quan trọng của nó là gì?
+A. Rất mỏng và không chứa mỡ
+B. Chứa nhiều mỡ và cho phép các tạng giãn ra
+C. Dính chặt vào cơ thành bụng
+D. Chứa tất cả các tạng trong ổ bụng
+Đáp án: B
+Giải thích: Mô ngoài phúc mạc có chiều dày thay đổi và có thể chứa nhiều mỡ. Nó dính lỏng lẻo với phúc mạc thành, cho phép các tạng như bàng quang có thể giãn ra mà không làm căng phúc mạc.
+Câu 82. Tại sao phúc mạc tạng lại dính chặt vào bề mặt của các tạng mà nó bao bọc?
+A. Vì nó có cùng nguồn gốc phôi thai với tạng
+B. Vì có nhiều mạch máu nối chúng lại với nhau
+C. Vì tấm dưới thanh mạc của nó hòa lẫn với bao xơ của tạng
+D. Vì áp lực trong ổ bụng ép chúng vào nhau
+Đáp án: C
+Giải thích: Trái ngược với phúc mạc thành, tấm dưới thanh mạc của phúc mạc tạng hòa lẫn và dính chặt với lớp vỏ xơ bên ngoài của các tạng, khiến chúng trở thành một phần không thể tách rời của thành tạng.
+Câu 83. Trong thời kỳ phôi, ống tiêu hóa nguyên thủy được treo trong ổ bụng bởi một vách phúc mạc dọc. Phần vách đi từ ống tiêu hóa đến thành bụng sau được gọi là gì?
+A. Mạc treo bụng
+B. Mạc treo lưng
+C. Dây chằng liềm
+D. Mạc nối lớn
+Đáp án: B
+Giải thích: Ống tiêu hóa được treo bởi mạc treo bụng (phía trước) và mạc treo lưng (phía sau). Phần lớn mạc treo bụng sẽ tiêu biến, trong khi mạc treo lưng tồn tại và phát triển thành nhiều cấu trúc phúc mạc quan trọng ở người trưởng thành.
+Câu 84. Bình thường, ổ phúc mạc chứa một lượng nhỏ chất gì?
+A. Khí
+B. Dịch tiêu hóa
+C. Thanh dịch
+D. Máu
+Đáp án: C
+Giải thích: Ổ phúc mạc là một khoang tiềm tàng, bình thường chỉ chứa một lượng rất nhỏ thanh dịch (khoảng 50-100 ml) để bôi trơn, giúp các tạng trượt lên nhau dễ dàng.
+Câu 85. Các tạng thuộc hệ niệu-dục (ví dụ: thận, bàng quang, tử cung) nói chung được xếp vào loại tạng nào?
+A. Tạng trong phúc mạc
+B. Tạng ngoài phúc mạc (sau phúc mạc hoặc dưới phúc mạc)
+C. Tạng trong mạc treo
+D. Tạng di động
+Đáp án: B
+Giải thích: Các tạng niệu-dục nằm trên thành bụng sau hoặc trong chậu hông, bên ngoài túi phúc mạc. Chúng chỉ được phúc mạc che phủ một phần và được xem là các tạng ngoài phúc mạc.
+ 
+3.2. Mạc nối Lớn và Mạc nối Nhỏ
+Câu 86. Mạc nối nhỏ là một tấm phúc mạc kép trải rộng từ gan đến các cấu trúc nào?
+A. Bờ cong lớn dạ dày và đại tràng ngang
+B. Thành bụng trước và cơ hoành
+C. Bờ cong nhỏ dạ dày, thực quản bụng và hành tá tràng
+D. Lách và thận trái
+Đáp án: C
+Giải thích: Mạc nối nhỏ nối cửa gan với bờ cong nhỏ của dạ dày, phần bụng của thực quản và phần đầu của tá tràng (hành tá tràng).
+Câu 87. Mạc nối nhỏ được cấu tạo bởi hai phần chính là hai dây chằng nào?
+A. Dây chằng liềm và dây chằng vành
+B. Dây chằng gan-vị và dây chằng gan-tá tràng
+C. Dây chằng vị-lách và dây chằng vị-đại tràng
+D. Dây chằng tam giác phải và trái
+Đáp án: B
+Giải thích: Mạc nối nhỏ được chia thành hai phần liên tiếp nhau: dây chằng gan-vị (nối gan với bờ cong nhỏ dạ dày) ở bên trái và dây chằng gan-tá tràng (nối gan với hành tá tràng) ở bên phải.
+Câu 88. Bờ phải tự do của mạc nối nhỏ (tức dây chằng gan-tá tràng) có ý nghĩa lâm sàng cực kỳ quan trọng vì nó chứa "bộ ba cửa". Bộ ba này bao gồm những cấu trúc nào?
+A. Động mạch gan riêng, tĩnh mạch cửa, và ống mật chủ
+B. Động mạch lách, tĩnh mạch lách, và ống tụy
+C. Động mạch mạc treo tràng trên, tĩnh mạch mạc treo tràng trên, và tá tràng
+D. Động mạch vị phải, tĩnh mạch vị phải, và thần kinh lang thang
+Đáp án: A
+Giải thích: Trong bờ tự do của dây chằng gan-tá tràng có chứa ba cấu trúc quan trọng đi vào và ra khỏi gan: động mạch gan riêng (ở trước-trái), ống mật chủ (ở trước-phải), và tĩnh mạch cửa (ở sau).
+Câu 89. Trong phẫu thuật gan, để tạm thời kiểm soát chảy máu từ gan, phẫu thuật viên có thể thực hiện thủ thuật Pringle bằng cách kẹp vào cấu trúc nào?
+A. Dây chằng liềm
+B. Động mạch chủ bụng
+C. Dây chằng gan-tá tràng
+D. Tĩnh mạch chủ dưới
+Đáp án: C
+Giải thích: Thủ thuật Pringle chính là việc kẹp tạm thời dây chằng gan-tá tràng. Hành động này sẽ chẹn dòng máu đi vào gan từ cả động mạch gan và tĩnh mạch cửa, giúp kiểm soát chảy máu trong lúc phẫu thuật.
+Câu 90. Mạc nối lớn theo mô tả kinh điển là một tấm phúc mạc lớn, giống như một cái tạp dề, treo từ phần nào của dạ dày?
+A. Tâm vị
+B. Đáy vị
+C. Bờ cong nhỏ
+D. Bờ cong lớn
+Đáp án: D
+Giải thích: Mạc nối lớn treo từ bờ cong lớn của dạ dày và phần đầu của tá tràng, sau đó trĩu xuống phía trước các quai ruột non rồi quặt ngược lên để bám vào đại tràng ngang.
+Câu 91. Ở người trưởng thành, phần tự do của mạc nối lớn thường được tạo thành từ sự dính lại của bao nhiêu lá phúc mạc?
+A. 1 lá
+B. 2 lá
+C. 3 lá
+D. 4 lá
+Đáp án: D
+Giải thích: Mạc nối lớn có nguồn gốc là một nếp phúc mạc kép (2 lá) đi xuống từ dạ dày rồi quặt ngược lên (thêm 2 lá). Ở người trưởng thành, 4 lá này thường dính lại với nhau, mặc dù vẫn có thể còn một ngách tiềm tàng ở giữa.
+Câu 92. Vòng cung mạch máu nằm giữa các lá trước của mạc nối lớn, chạy dọc theo bờ cong lớn dạ dày, được tạo bởi sự tiếp nối của hai động mạch nào?
+A. Động mạch vị trái và vị phải
+B. Động mạch vị-mạc nối trái và vị-mạc nối phải
+C. Động mạch vị ngắn và động mạch đáy vị sau
+D. Động mạch gan chung và động mạch lách
+Đáp án: B
+Giải thích: Các động mạch vị-mạc nối phải (nhánh của động mạch vị-tá tràng) và vị-mạc nối trái (nhánh của động mạch lách) chạy dọc theo bờ cong lớn dạ dày, giữa các lá của mạc nối lớn, và nối với nhau tạo thành vòng mạch bờ cong lớn.
+Câu 93. Trong các trường hợp viêm nhiễm trong ổ bụng (như viêm ruột thừa vỡ), chức năng sinh lý quan trọng nhất của mạc nối lớn là gì?
+A. Hấp thụ dịch
+B. Sản xuất kháng thể
+C. Di chuyển đến và dính vào vùng viêm để khu trú nhiễm trùng
+D. Tiết ra dịch bôi trơn
+Đáp án: C
+Giải thích: Mạc nối lớn có tính di động cao và giàu các tế bào miễn dịch. Khi có viêm, nó sẽ di chuyển đến "dán" vào tạng bị viêm, tạo thành một hàng rào để ngăn chặn sự lan rộng của nhiễm trùng ra toàn bộ ổ bụng. Vì vậy, nó được mệnh danh là "cảnh sát của ổ bụng".
+Câu 94. Theo danh pháp giải phẫu quốc tế mới, khái niệm "mạc nối lớn" bao gồm tất cả các cấu trúc có nguồn gốc từ mạc treo vị sau. Cấu trúc nào sau đây KHÔNG thuộc nhóm này?
+A. Dây chằng vị-lách
+B. Dây chằng lách-thận
+C. Dây chằng vị-đại tràng
+D. Dây chằng liềm
+Đáp án: D
+Giải thích: Dây chằng vị-lách, lách-thận, và vị-đại tràng đều là các dẫn xuất của mạc treo vị sau. Dây chằng liềm có nguồn gốc từ mạc treo vị trước.
+Câu 95. Dây chằng gan-vị (phần bên trái của mạc nối nhỏ) chứa các nhánh của các mạch máu nào?
+A. Mạch vị-mạc nối phải và trái
+B. Mạch vị phải và trái
+C. Mạch vị ngắn
+D. Mạch gan chung
+Đáp án: B
+Giải thích: Gần bờ bám vào dạ dày, giữa hai lá của dây chằng gan-vị có chứa các mạch vị phải và trái, cùng với các nhánh thần kinh lang thang.
+Câu 96. Mặt sau của mạc nối nhỏ tạo thành thành trước của một phần quan trọng trong ổ phúc mạc, đó là cấu trúc nào?
+A. Khoang dưới gan phải (khoang Morison)
+B. Tiền đình túi mạc nối
+C. Rãnh cạnh đại tràng phải
+D. Hố chậu phải
+Đáp án: B
+Giải thích: Mạc nối nhỏ nằm ngay phía trước túi mạc nối (túi bé). Cụ thể, mặt sau của nó tạo thành thành trước của tiền đình túi mạc nối.
+Câu 97. Trong phẫu thuật, để tiếp cận túi mạc nối (túi bé) từ phía trước, phẫu thuật viên có thể đi qua phần nào của mạc nối nhỏ, nơi nó thường mỏng và ít mạch máu?
+A. Phần bên phải (dây chằng gan-tá tràng)
+B. Phần bên trái (dây chằng gan-vị)
+C. Bờ trên bám vào gan
+D. Bờ dưới bám vào dạ dày
+Đáp án: B
+Giải thích: Phần trái của mạc nối nhỏ (dây chằng gan-vị) thường mỏng hơn, đôi khi trong suốt và ít chứa các cấu trúc quan trọng so với phần phải. Do đó, đây là một đường vào tiềm năng để vào tiền đình túi mạc nối.
+Câu 98. Sự phát triển của lách bên trong mạc treo vị sau đã chia mạc treo này thành hai dây chằng chính liên quan đến lách, đó là:
+A. Dây chằng vị-lách và dây chằng lách-thận
+B. Dây chằng vị-hoành và dây chằng hoành-lách
+C. Dây chằng lách-thận và dây chằng hoành-đại tràng
+D. Dây chằng vị-lách và dây chằng vị-đại tràng
+Đáp án: A
+Giải thích: Lách phát triển trong mạc treo vị sau, chia nó thành một phần đi từ dạ dày đến lách (dây chằng vị-lách) và một phần đi từ lách đến thành bụng sau (c cụ thể là thận trái), gọi là dây chằng lách-thận.
+Câu 99. Mạc nối lớn được ví như "cảnh sát của ổ bụng" vì lý do nào?
+A. Nó có màu trắng giống đồng phục cảnh sát
+B. Nó có khả năng di chuyển đến các khu vực bị viêm để "bắt giữ" và khu trú ổ nhiễm trùng
+C. Nó chứa nhiều dây thần kinh cảm giác đau
+D. Nó nằm ở vị trí trung tâm của ổ bụng
+Đáp án: B
+Giải thích: Biệt danh này xuất phát từ chức năng sinh lý độc đáo của mạc nối lớn. Do tính di động cao và khả năng đáp ứng viêm, nó có thể di chuyển và dính vào bất kỳ tạng nào bị viêm hoặc tổn thương, tạo thành một hàng rào bảo vệ và ngăn chặn sự lan tràn của nhiễm trùng.
+Câu 100. Về mặt sinh lý, việc cắt bỏ mạc nối lớn (thường được thực hiện trong phẫu thuật ung thư) có gây ra hậu quả bệnh lý nghiêm trọng và rõ rệt nào không?
+A. Có, gây suy giảm miễn dịch nặng
+B. Có, gây tắc ruột thường xuyên
+C. Có, gây rối loạn tiêu hóa mỡ
+D. Không, nó không phải là cấu trúc thiết yếu về sinh lý
+Đáp án: D
+Giải thích: Mặc dù có chức năng bảo vệ, nhưng mạc nối lớn không phải là một cấu trúc sống còn. Việc cắt bỏ nó không gây ra tác động bệnh lý rõ rệt nào, cho thấy nó không phải là cấu trúc thiết yếu về mặt sinh lý.
+ 
+3.3. Các Mạc treo và Nếp phúc mạc
+Câu 101. Rễ của mạc treo ruột non bám vào thành bụng sau theo một đường chéo, chạy từ sườn trái của đốt sống thắt lưng 2 đến vị trí nào?
+A. Hố chậu trái
+B. Khớp cùng-chậu phải
+C. Rốn
+D. Góc đại tràng phải
+Đáp án: B
+Giải thích: Rễ mạc treo ruột non có một đường bám đặc trưng, dài khoảng 15 cm, chạy chếch từ sườn trái thân đốt sống L2 xuống dưới và sang phải, tận cùng tại khớp cùng-chậu phải.
+Câu 102. Trên đường đi của mình, rễ mạc treo ruột non bắt chéo phía trước của cấu trúc nào sau đây?
+A. Dạ dày
+B. Đại tràng ngang
+C. Phần ngang (D3) của tá tràng
+D. Lách
+Đáp án: C
+Giải thích: Rễ mạc treo ruột non bắt chéo qua nhiều cấu trúc sau phúc mạc quan trọng, bao gồm phần ngang (phần ba) của tá tràng, động mạch chủ bụng, tĩnh mạch chủ dưới, và niệu quản phải.
+Câu 103. Mạc treo đại tràng ngang là một cấu trúc phúc mạc quan trọng, có vai trò phân chia ổ phúc mạc thành hai tầng chính là:
+A. Tầng trước và tầng sau
+B. Tầng phải và tầng trái
+C. Tầng trên và tầng dưới
+D. Tầng trung tâm và tầng ngoại vi
+Đáp án: C
+Giải thích: Mạc treo đại tràng ngang là một vách ngăn phúc mạc nằm ngang, chia ổ phúc mạc thành tầng trên (chứa dạ dày, gan, lách) và tầng dưới (chứa ruột non và phần còn lại của ruột già). Đây là một khái niệm cơ bản trong mô tả giải phẫu và phẫu thuật ổ bụng.
+Câu 104. Cấu trúc mạch máu chính nằm giữa hai lá của mạc treo đại tràng ngang là gì?
+A. Các mạch đại tràng phải
+B. Các mạch đại tràng trái
+C. Các mạch đại tràng giữa
+D. Các mạch sigma
+Đáp án: C
+Giải thích: Giữa hai lá của mạc treo đại tràng ngang chứa các mạch đại tràng giữa (nhánh của động mạch mạc treo tràng trên) cùng với các nhánh thần kinh, mạch bạch huyết và hạch tương ứng để cấp máu cho đại tràng ngang.
+Câu 105. Rễ bám của mạc treo đại tràng sigma vào thành chậu hông có hình dạng đặc trưng là gì?
+A. Hình chữ V lộn ngược
+B. Hình quạt
+C. Đường thẳng đứng
+D. Đường ngang
+Đáp án: A
+Giải thích: Rễ bám của mạc treo đại tràng sigma có hình chữ V lộn ngược, với đỉnh nằm gần chỗ chia của động mạch chậu chung trái. Hình dạng này tạo ra một ngách phúc mạc gọi là ngách gian sigma.
+Câu 106. Niệu quản trái có mối liên quan giải phẫu quan trọng nào với rễ mạc treo đại tràng sigma?
+A. Đi ở phía trước đỉnh của rễ
+B. Đi ở phía sau đỉnh của rễ
+C. Xuyên qua rễ
+D. Nằm trong lá bên trái của rễ
+Đáp án: B
+Giải thích: Niệu quản trái đi xuống vào chậu hông ở ngay phía sau đỉnh hình chữ V của rễ mạc treo đại tràng sigma. Đây là một mốc giải phẫu quan trọng cần lưu ý trong các phẫu thuật vùng chậu hông trái để tránh làm tổn thương niệu quản.
+Câu 107. Mạc treo ruột thừa là một nếp phúc mạc hình tam giác, bám vào mặt sau của cấu trúc nào?
+A. Manh tràng
+B. Đại tràng lên
+C. Đầu dưới của mạc treo ruột non
+D. Thành bụng sau
+Đáp án: C
+Giải thích: Mạc treo ruột thừa bám vào mặt sau của phần cuối cùng (đầu dưới) của mạc treo ruột non, ngay sát chỗ nối hồi-manh tràng.
+Câu 108. Động mạch ruột thừa, nhánh cấp máu chính cho ruột thừa, thường nằm ở đâu?
+A. Trong thành của manh tràng
+B. Ở bờ tự do của mạc treo ruột thừa
+C. Đi trực tiếp từ động mạch chủ bụng
+D. Nằm sau phúc mạc
+Đáp án: B
+Giải thích: Mạc treo ruột thừa bao bọc các mạch máu của ruột thừa. Động mạch ruột thừa thường chạy ở bờ tự do của mạc treo này. Việc thắt động mạch này là một bước quan trọng trong phẫu thuật cắt ruột thừa.
+Câu 109. Nếp rốn giữa ở mặt trong thành bụng trước dưới được đội lên bởi di tích của cấu trúc phôi thai nào?
+A. Động mạch rốn
+B. Tĩnh mạch rốn
+C. Ống niệu rốn
+D. Ống noãn hoàng
+Đáp án: C
+Giải thích: Nếp rốn giữa nằm trên đường giữa, do dây chằng rốn giữa đội lên. Dây chằng này là di tích còn lại của ống niệu rốn.
+Câu 110. Nếp rốn trong được đội lên bởi cấu trúc nào?
+A. Động mạch thượng vị dưới
+B. Dây chằng rốn trong (thừng động mạch rốn)
+C. Ống dẫn tinh
+D. Niệu quản
+Đáp án: B
+Giải thích: Hai nếp rốn trong nằm ở hai bên nếp rốn giữa, được đội lên bởi dây chằng rốn trong, chính là phần bị tắc lại của động mạch rốn sau sinh.
+Câu 111. Khác với nếp rốn giữa và trong là các di tích, nếp rốn ngoài chứa một cấu trúc mạch máu nào vẫn còn hoạt động ở người trưởng thành?
+A. Động mạch thượng vị trên
+B. Động mạch thượng vị dưới
+C. Tĩnh mạch thượng vị dưới
+D. Động mạch mũ chậu sâu
+Đáp án: B
+Giải thích: Hai nếp rốn ngoài được đội lên bởi động mạch thượng vị dưới và các tĩnh mạch đi kèm. Đây là một cấu trúc mạch máu quan trọng, đang hoạt động, cấp máu cho thành bụng trước.
+Câu 112. Hố trên bàng quang là một vùng trũng của phúc mạc, nằm giữa hai nếp rốn nào?
+A. Nếp rốn giữa và nếp rốn trong
+B. Nếp rốn trong và nếp rốn ngoài
+C. Hai nếp rốn ngoài
+D. Hai nếp rốn trong
+Đáp án: A
+Giải thích: Hố trên bàng quang nằm ở hai bên đường giữa, được giới hạn bởi nếp rốn giữa ở trong và nếp rốn trong ở ngoài. Nó nằm ngay phía trên bàng quang.
+Câu 113. Ở nam giới, khi phúc mạc lật từ mặt trước trực tràng lên mặt sau bàng quang, nó tạo thành một túi cùng. Túi cùng này có tên là gì?
+A. Túi cùng trực tràng-bàng quang
+B. Túi cùng bàng quang-tử cung
+C. Túi cùng tử cung-trực tràng
+D. Hố cạnh trực tràng
+Đáp án: A
+Giải thích: Ở nam giới, chỉ có một túi cùng ở phần thấp nhất của ổ phúc mạc, nằm giữa trực tràng và bàng quang, gọi là túi cùng trực tràng-bàng quang.
+Câu 114. Ở nữ giới, do có tử cung nằm giữa bàng quang và trực tràng, túi cùng thấp nhất trong ổ phúc mạc (khi ở tư thế đứng) là túi cùng nào?
+A. Túi cùng bàng quang-tử cung
+B. Túi cùng tử cung-trực tràng (túi cùng Douglas)
+C. Túi cùng trực tràng-bàng quang
+D. Hố buồng trứng
+Đáp án: B
+Giải thích: Túi cùng tử cung-trực tràng, hay còn gọi là túi cùng Douglas, là khoang phúc mạc thấp nhất ở nữ giới. Đây là nơi dịch bệnh lý (máu, mủ) thường tụ lại và có thể được thăm khám, chọc hút qua thành sau âm đạo.
+Câu 115. Ở nam giới, hố cạnh bàng quang được giới hạn ở phía bên bởi một nếp phúc mạc do cấu trúc nào đội lên?
+A. Niệu quản
+B. Động mạch chậu trong
+C. Ống dẫn tinh
+D. Dây chằng tròn
+Đáp án: C
+Giải thích: Hố cạnh bàng quang ở mỗi bên được giới hạn ở phía bên bởi một nếp phúc mạc do ống dẫn tinh đội lên khi nó bắt chéo niệu quản để đi đến đáy bàng quang.
+ 
+Phần IV: Ổ Phúc mạc và các Tương quan Lâm sàng
+4.. Phân khu Ổ phúc mạc: Các Khoang và Ngách
+Câu 116. Ổ phúc mạc lớn (túi lớn) và túi mạc nối (túi bé) thông với nhau qua một khe hở duy nhất gọi là gì?
+A. Lỗ bẹn sâu
+B. Lỗ mạc nối (lỗ Winslow)
+C. Lỗ nếp vị-tụy
+D. Eo của ổ phúc mạc
+Đáp án: B
+Giải thích: Túi mạc nối là một khoang phúc mạc lớn nằm sau dạ dày, nó thông với phần còn lại của ổ phúc mạc (túi lớn) qua lỗ mạc nối, hay còn gọi là lỗ Winslow.
+Câu 117. Lỗ mạc nối (lỗ Winslow) được giới hạn ở phía trước bởi cấu trúc nào?
+A. Tĩnh mạch chủ dưới
+B. Bờ tự do của mạc nối nhỏ (chứa bộ ba cửa)
+C. Thùy đuôi của gan
+D. Phần trên của tá tràng
+Đáp án: B
+Giải thích: Lỗ mạc nối là một khe dọc có các giới hạn rất rõ ràng: trước là bờ phải tự do của mạc nối nhỏ, sau là tĩnh mạch chủ dưới, trên là thùy đuôi của gan, và dưới là phần trên (D1) của tá tràng.
+Câu 118. Một bệnh nhân sau phẫu thuật ổ bụng, nếu có dịch rỉ viêm và bệnh nhân nằm ngửa trong thời gian dài, dịch có khả năng tụ lại cao nhất ở khoang phúc mạc nào sau đây?
+A. Khoang dưới hoành trái
+B. Túi cùng bàng quang-tử cung
+C. Ngách gan-thận (khoang Morison)
+D. Rãnh cạnh đại tràng trái
+Đáp án: C
+Giải thích: Khi nằm ngửa, ngách gan-thận (khoang dưới gan phải hay khoang Morison) là vùng thấp nhất của tầng trên ổ bụng. Do đó, dịch từ các vùng viêm ở tầng trên có xu hướng chảy và đọng lại ở đây theo trọng lực.
+Câu 119. Khoang dưới hoành phải là khoang tiềm tàng nằm giữa cơ hoành và mặt nào của gan?
+A. Mặt tạng
+B. Mặt hoành của thùy phải gan
+C. Mặt hoành của thùy trái gan
+D. Vùng trần của gan
+Đáp án: B
+Giải thích: Khoang dưới hoành phải là khoang nằm ngay dưới vòm hoành phải, giữa cơ hoành và mặt hoành (mặt trên) của thùy phải gan. Nó bị giới hạn bên trái bởi dây chằng liềm.
+Câu 120. Rãnh cạnh đại tràng phải được xem là một "đường cao tốc" trong ổ phúc mạc vì nó tạo ra sự thông thương tự do giữa hố chậu phải và khoang nào ở tầng trên?
+A. Khoang dưới hoành trái
+B. Túi mạc nối
+C. Ngách gan-thận (khoang dưới gan phải)
+D. Khoang quanh lách
+Đáp án: C
+Giải thích: Rãnh cạnh đại tràng phải rộng và không bị cản trở, cho phép dịch (viêm, máu) dễ dàng di chuyển từ vùng hố chậu phải (ví dụ từ viêm ruột thừa) lên trên đến ngách gan-thận và ngược lại.
+Câu 121. Sự lan truyền dịch từ tầng dưới bụng lên tầng trên ở bên trái thường bị hạn chế hơn so với bên phải. Nguyên nhân là do sự hiện diện của cấu trúc nào?
+A. Dây chằng vị-lách
+B. Mạc treo đại tràng sigma
+C. Dây chằng hoành-đại tràng
+D. Lách
+Đáp án: C
+Giải thích: Rãnh cạnh đại tràng trái ở phía trên bị chặn lại một phần bởi dây chằng hoành-đại tràng, một nếp phúc mạc đi từ góc đại tràng trái đến cơ hoành. Cấu trúc này ngăn cản sự thông thương tự do giữa rãnh và khoang quanh lách ở trên.
+Câu 122. Rễ của mạc treo ruột non chia tầng dưới mạc treo đại tràng ngang thành hai khoang không bằng nhau, đó là:
+A. Khoang trên đại tràng phải và trái
+B. Khoang dưới đại tràng phải và trái
+C. Khoang trong phúc mạc và sau phúc mạc
+D. Khoang trung tâm và ngoại vi
+Đáp án: B
+Giải thích: Tầng dưới mạc treo đại tràng ngang lại được rễ mạc treo ruột non (chạy chếch từ trái sang phải) chia thành khoang dưới đại tràng phải (nhỏ hơn, hình tam giác) và khoang dưới đại tràng trái (lớn hơn, thông với chậu hông).
+Câu 123. Ruột thừa và manh tràng nằm ở phần dưới của khoang phúc mạc nào?
+A. Khoang dưới đại tràng phải
+B. Khoang dưới đại tràng trái
+C. Rãnh cạnh đại tràng phải
+D. Chậu hông bé
+Đáp án: A
+Giải thích: Khoang dưới đại tràng phải được giới hạn bên phải bởi đại tràng lên và bên trái bởi rễ mạc treo ruột non. Phần dưới của khoang này chính là hố chậu phải, nơi chứa manh tràng và ruột thừa.
+Câu 124. Khoang dưới hoành trái thường là nơi tụ dịch hoặc áp xe sau phẫu thuật cắt bỏ tạng nào?
+A. Gan
+B. Túi mật
+C. Lách
+D. Thận phải
+Đáp án: C
+Giải thích: Khoang dưới hoành trái nằm sát với lách. Phẫu thuật cắt lách có thể để lại một khoảng trống và là một nguyên nhân phổ biến gây tụ dịch hoặc áp xe tại khoang này.
+Câu 125. Ngách gan-thận còn có tên gọi phổ biến trong lâm sàng là gì?
+A. Túi cùng Douglas
+B. Khoang Morison
+C. Lỗ Winslow
+D. Tam giác Hesselbach
+Đáp án: B
+Giải thích: Ngách gan-thận, khoang tiềm tàng giữa mặt tạng của gan và thận phải, được đặt theo tên của nhà phẫu thuật James Rutherford Morison và thường được gọi là khoang Morison.
+Câu 126. Khoang dưới gan phải (ngách gan-thận) được giới hạn ở phía sau bởi mặt trước của cực trên của tạng nào?
+A. Tụy
+B. Lách
+C. Tuyến thượng thận phải và thận phải
+D. Tá tràng
+Đáp án: C
+Giải thích: Giới hạn sau của khoang Morison chính là các cấu trúc sau phúc mạc, bao gồm mặt trước của cực trên thận phải và tuyến thượng thận phải.
+Câu 127. Dây chằng liềm, một nếp phúc mạc ở đường giữa, có vai trò ngăn cách giữa hai khoang phúc mạc nào?
+A. Khoang dưới hoành phải và khoang dưới hoành trái
+B. Khoang dưới gan phải và khoang dưới gan trái
+C. Túi lớn và túi bé
+D. Tầng trên và tầng dưới mạc treo đại tràng ngang
+Đáp án: A
+Giải thích: Dây chằng liềm treo gan vào thành bụng trước và cơ hoành. Nó hoạt động như một vách ngăn, chia khoang dưới hoành thành khoang dưới hoành phải và khoang dưới hoành trái.
+Câu 128. Khoang dưới đại tràng trái thông thương rộng rãi với khoang nào ở phía dưới?
+A. Rãnh cạnh đại tràng trái
+B. Hố chậu phải
+C. Khoang chậu hông
+D. Túi mạc nối
+Đáp án: C
+Giải thích: Khoang dưới đại tràng trái mở rộng xuống dưới và thông thương một cách tự do với khoang chậu hông, cho phép dịch di chuyển giữa hai khu vực này.
+Câu 129. Rãnh cạnh đại tràng trái là một ngách phúc mạc nằm giữa đại tràng xuống và cấu trúc nào?
+A. Cơ thắt lưng-chậu
+B. Thành bụng bên trái
+C. Thận trái
+D. Lách
+Đáp án: B
+Giải thích: Các rãnh cạnh đại tràng (phải và trái) là các ngách nằm ở phía bên của đại tràng lên và xuống, giữa đại tràng và thành bụng bên tương ứng.
+Câu 130. Một bệnh nhân bị thủng ổ loét mặt trước hành tá tràng. Khi bệnh nhân ở tư thế đứng hoặc ngồi, khí thoát ra từ ổ thủng có xu hướng tụ lại ở đâu trong ổ bụng?
+A. Ngách gan-thận (khoang Morison)
+B. Túi cùng Douglas
+C. Khoang dưới hoành
+D. Túi mạc nối
+Đáp án: C
+Giải thích: Khí nhẹ hơn dịch và các tạng, do đó nó sẽ di chuyển lên vị trí cao nhất trong ổ phúc mạc. Khi bệnh nhân đứng hoặc ngồi, vị trí cao nhất là khoang dưới hoành, ngay dưới cơ hoành. Hình ảnh "liềm hơi dưới hoành" trên X-quang là một dấu hiệu kinh điển của thủng tạng rỗng.
+ 
+4.2. Túi mạc nối và các Ngách phúc mạc
+Câu 131. Thành sau của phần chính túi mạc nối (túi bé) được tạo nên bởi phúc mạc thành che phủ mặt trước của tạng nào?
+A. Dạ dày
+B. Gan
+C. Tụy
+D. Đại tràng ngang
+Đáp án: C
+Giải thích: Túi mạc nối là một khoang nằm sau dạ dày. Thành sau của nó chính là phúc mạc thành sau, che phủ lên mặt trước của thân và đuôi tụy, cũng như thận và tuyến thượng thận trái.
+Câu 132. Sàn của phần chính túi mạc nối được tạo bởi cấu trúc nào?
+A. Mạc treo ruột non
+B. Mạc treo đại tràng ngang
+C. Đại tràng sigma
+D. Bàng quang
+Đáp án: B
+Giải thích: Túi mạc nối được giới hạn ở dưới (sàn) bởi mạc treo đại tràng ngang và đại tràng ngang.
+Câu 133. Ngách trên của túi mạc nối là phần mở rộng lên trên, nằm giữa cơ hoành và mặt sau của tạng nào?
+A. Dạ dày
+B. Lách
+C. Gan (thùy đuôi)
+D. Tụy
+Đáp án: C
+Giải thích: Ngách trên của túi mạc nối là phần cao nhất, lách lên trên giữa cơ hoành ở phía sau và thùy đuôi của gan ở phía trước.
+Câu 134. Tiền đình của túi mạc nối thông với phần chính của túi mạc nối qua lỗ nào?
+A. Lỗ mạc nối (lỗ Winslow)
+B. Lỗ nếp vị-tụy
+C. Lỗ nếp gan-tụy
+D. Lỗ hoành
+Đáp án: B
+Giải thích: Tiền đình là phần bên phải của túi mạc nối, ngay sau mạc nối nhỏ. Nó thông với phần chính (bên trái) của túi mạc nối qua một eo hẹp được tạo bởi các nếp phúc mạc, gọi là lỗ nếp vị-tụy.
+Câu 135. Các ngách phúc mạc nhỏ như ngách tá tràng, ngách manh tràng có ý nghĩa lâm sàng quan trọng vì chúng có thể là vị trí xảy ra tình trạng bệnh lý nào?
+A. Áp xe
+B. Tụ dịch
+C. Thoát vị trong
+D. Dính ruột
+Đáp án: C
+Giải thích: Các ngách này là những khoang nhỏ có miệng thông vào ổ phúc mạc. Một quai ruột có thể chui vào trong ngách và bị kẹt lại, gây ra tình trạng tắc ruột do thoát vị trong, một cấp cứu ngoại khoa.
+Câu 136. Ngách tá tràng dưới thường nằm sau một nếp phúc mạc hình tam giác có đặc điểm là:
+A. Chứa tĩnh mạch mạc treo tràng dưới
+B. Chứa động mạch đại tràng trái
+C. Vô mạch
+D. Rất dày và chắc
+Đáp án: C
+Giải thích: Nếp tá tràng dưới, tạo nên cửa vào của ngách tá tràng dưới, thường là một nếp vô mạch.
+Câu 137. Bờ tự do của nếp cạnh tá tràng thường chứa tĩnh mạch mạc treo tràng dưới và nhánh lên của động mạch nào?
+A. Động mạch đại tràng phải
+B. Động mạch đại tràng giữa
+C. Động mạch đại tràng trái
+D. Động mạch sigma
+Đáp án: C
+Giải thích: Nếp cạnh tá tràng tạo nên ngách cạnh tá tràng, và bờ tự do của nó chứa tĩnh mạch mạc treo tràng dưới và nhánh đi lên của động mạch đại tràng trái. Đây là một mốc quan trọng để tránh làm tổn thương các mạch máu này khi phẫu thuật.
+Câu 138. Ngách sau manh tràn là vị trí thường gặp nhất của tạng nào sau đây?
+A. Hồi tràng tận
+B. Ruột thừa
+C. Buồng trứng phải
+D. Niệu quản phải
+Đáp án: B
+Giải thích: Ruột thừa có vị trí rất thay đổi, nhưng vị trí phổ biến nhất của nó là nằm trong ngách sau manh tràng. Điều này có thể làm thay đổi triệu chứng lâm sàng của viêm ruột thừa.
+Câu 139. Nếp hồi-manh tràng, tạo nên ngách hồi-manh tràng dưới, còn được gọi là nếp vô mạch của ai?
+A. Treves
+B. Winslow
+C. Morison
+D. Hesselbach
+Đáp án: A
+Giải thích: Nếp hồi-manh tràng còn được gọi là nếp vô mạch của Treves, mặc dù đôi khi nó vẫn có thể chứa mạch máu.
+Câu 140. Ngách gian sigma là một ngách phúc mạc hình phễu, nằm ở đâu?
+A. Sau đại tràng sigma
+B. Giữa các quai của đại tràng sigma
+C. Sau đỉnh hình chữ V của rễ mạc treo đại tràng sigma
+D. Trước đại tràng sigma
+Đáp án: C
+Giải thích: Ngách này nằm ở phía sau và tại đỉnh của rễ mạc treo đại tràng sigma hình chữ V, nơi nó bám vào thành chậu hông.
+ 
+4.3. Ứng dụng lâm sàng
+Câu 141. Nguyên lý cơ bản của phương pháp thẩm phân phúc mạc (lọc màng bụng) trong điều trị suy thận là gì?
+A. Phúc mạc có khả năng tái tạo tế bào thận
+B. Phúc mạc hoạt động như một màng bán thấm, cho phép trao đổi chất giữa máu và dịch lọc
+C. Dịch lọc có khả năng trung hòa urê trong ổ bụng
+D. Phúc mạc có khả năng hấp thụ hoàn toàn urê
+Đáp án: B
+Giải thích: Phúc mạc có diện tích bề mặt rất lớn và được tưới máu dồi dào, hoạt động như một màng lọc sinh học. Khi bơm dịch lọc vào ổ phúc mạc, các chất thải có trọng lượng phân tử nhỏ (như urê, creatinin) sẽ khuếch tán từ các mao mạch máu trong phúc mạc vào dịch lọc theo cơ chế chênh lệch nồng độ.
+Câu 142. Trong quá trình thẩm phân phúc mạc, các chất thải như urê di chuyển từ đâu đến đâu?
+A. Từ dịch lọc vào máu
+B. Từ máu trong các mao mạch phúc mạc vào dịch lọc trong ổ phúc mạc
+C. Từ ruột vào dịch lọc
+D. Từ gan vào dịch lọc
+Đáp án: B
+Giải thích: Mục tiêu của thẩm phân phúc mạc là loại bỏ chất thải từ máu. Do đó, urê và các chất khác sẽ di chuyển từ nơi có nồng độ cao (máu của bệnh nhân suy thận) đến nơi có nồng độ thấp (dịch lọc không chứa urê).
+Câu 143. Tại sao dịch trong ổ bụng do quá trình viêm (viêm phúc mạc) thường có xu hướng bị khu trú thay vì di chuyển tự do như dịch cổ trướng?
+A. Vì dịch viêm đặc hơn
+B. Vì phúc mạc bị viêm sẽ tiết ra fibrin, tạo thành các vách ngăn và gây dính
+C. Vì bệnh nhân viêm phúc mạc thường nằm yên một chỗ
+D. Vì mạc nối lớn hút hết dịch
+Đáp án: B
+Giải thích: Viêm phúc mạc làm tăng tính thấm mao mạch và tiết ra dịch giàu protein, đặc biệt là fibrin. Fibrin sẽ tạo thành các màng giả, gây dính giữa các quai ruột và các bề mặt phúc mạc, từ đó hình thành các khoang riêng biệt và khu trú dịch viêm (mủ), ngăn không cho nó lan rộng.
+Câu 144. Các khoang nào trong ổ phúc mạc được xem là những vị trí dễ bị tụ dịch hoặc hình thành ổ áp xe nhất?
+A. Các khoang dưới hoành, dưới gan, và chậu hông
+B. Các khoang quanh rốn và thượng vị
+C. Bên trong mạc treo ruột non
+D. Dọc theo đường trắng
+Đáp án: A
+Giải thích: Do ảnh hưởng của trọng lực và các rào cản giải phẫu (dây chằng, mạc treo), dịch có xu hướng đọng lại ở những vùng thấp và được giới hạn rõ. Các khoang dưới hoành, dưới gan (đặc biệt là khoang Morison) và chậu hông (túi cùng Douglas) là những vị trí phổ biến nhất.
+Câu 145. Khi thực hiện thủ thuật chọc hút dịch cổ trướng, tại sao việc chọn vị trí ở rãnh cạnh đại tràng lại tương đối an toàn?
+A. Vì vùng này không có phúc mạc
+B. Vì vùng này không có mạch máu và thần kinh
+C. Vì ruột non di động ít có khả năng nằm cố định ở đây và dễ bị tổn thương
+D. Vì thành bụng ở đây mỏng nhất
+Đáp án: C
+Giải thích: Các rãnh cạnh đại tràng là những "hành lang" ở hai bên ổ bụng. Ruột non di động có xu hướng nằm ở trung tâm hơn. Do đó, chọc kim vào các rãnh này có nguy cơ làm tổn thương ruột non thấp hơn so với các vị trí khác.
+Câu 146. Một bệnh nhân có tiền sử viêm tụy cấp nặng. Sau vài tuần, siêu âm phát hiện một khối tụ dịch lớn, có vỏ bao, nằm ngay phía sau dạ dày. Khối dịch này có khả năng lớn nhất là một nang giả tụy nằm trong khoang nào?
+A. Khoang dưới gan phải (khoang Morison)
+B. Túi mạc nối (túi bé)
+C. Rãnh cạnh đại tràng trái
+D. Khoang chậu hông
+Đáp án: B
+Giải thích: Tụy là một trong những cấu trúc chính tạo nên thành sau (giường) của túi mạc nối. Dịch tụy bị rò rỉ trong viêm tụy cấp thường tích tụ trong khoang này, và khi được bao bọc lại, nó tạo thành một nang giả tụy nằm ngay sau dạ dày.
+Câu 147. Sự hình thành các dải dính xơ giữa các quai ruột hoặc giữa ruột và thành bụng sau phẫu thuật hoặc viêm phúc mạc có thể dẫn đến biến chứng ngoại khoa nguy hiểm nào?
+A. Suy dinh dưỡng
+B. Tiêu chảy mãn tính
+C. Tắc ruột cơ học
+D. Ung thư phúc mạc
+Đáp án: C
+Giải thích: Các dải dính có thể thắt nghẹt hoặc làm gập góc một quai ruột, cản trở sự lưu thông của các chất bên trong lòng ruột, gây ra tình trạng tắc ruột cơ học. Đây là một trong những nguyên nhân hàng đầu gây tắc ruột non ở người lớn.
+Câu 148. Áp lực âm ở tầng trên ổ bụng, được tạo ra do cử động của cơ hoành trong lúc hô hấp, có tác dụng gì đối với dòng chảy của dịch phúc mạc?
+A. Đẩy dịch xuống chậu hông
+B. Hút dịch chảy theo hướng về phía trên, về phía cơ hoành
+C. Không có ảnh hưởng gì
+D. Làm cho dịch chảy sang hai bên các rãnh cạnh đại tràng
+Đáp án: B
+Giải thích: Cử động hô hấp của cơ hoành tạo ra một gradient áp lực, với áp lực ở khoang dưới hoành có xu hướng âm hơn. Điều này tạo ra một dòng chảy sinh lý của dịch phúc mạc từ dưới lên trên, góp phần vào việc lan truyền nhiễm trùng hoặc tế bào ung thư lên tầng trên ổ bụng.
+Câu 149. "Nếp vô mạch của Treves" là tên gọi khác của cấu trúc phúc mạc nào quanh manh tràng?
+A. Nếp mạch manh tràng
+B. Nếp hồi-manh tràng
+C. Mạc treo ruột thừa
+D. Nếp manh tràng
+Đáp án: B
+Giải thích: Nếp hồi-manh tràng, tạo nên ngách hồi-manh tràng dưới, được đặt theo tên của Sir Frederick Treves và thường được gọi là nếp vô mạch của Treves.
+Câu 150. Một bệnh nhân nhập viện với các triệu chứng của tắc ruột non (đau bụng, nôn, bí trung đại tiện). Bệnh nhân không có sẹo mổ cũ và không có khối phồng của thoát vị thành bụng. Chẩn đoán nào sau đây cần được đặt ra?
+A. Ung thư đại tràng
+B. Viêm tụy cấp
+C. Thoát vị trong 
+D. Sỏi túi mật
+Đáp án: C
+Giải thích: Khi một bệnh nhân có dấu hiệu tắc ruột mà không có nguyên nhân rõ ràng từ bên ngoài (dính sau mổ, thoát vị thành bụng), bác sĩ phải xem xét các nguyên nhân bên trong. Thoát vị trong, tức là một quai ruột chui vào một ngách phúc mạc (như ngách tá tràng, ngách gian sigma) và bị kẹt lại, là một chẩn đoán phân biệt quan trọng trong trường hợp này.
+`;
+        // 👆👆👆 KẾT THÚC PHẦN DÁN CÂU HỎI 👆👆👆
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.replace('\r', '').trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (line.startsWith('Câu ')) {
+                    if (currentQ && currentQ.options.A && currentQ.answer) {
+                        questions.push(currentQ);
+                    }
+                    const numMatch = line.match(/Câu (\d+):/);
+                    const numMatchAlt = line.match(/Câu (\d+)\./);
+                    const id = numMatch ? numMatch[1] : (numMatchAlt ? numMatchAlt[1] : (questions.length + 1).toString());
+                    const qText = line.substring(line.indexOf(numMatch ? ':' : '.') + 1).trim();
+                    currentQ = { id, question: qText, options: {}, answer: '' };
+                } else if (line.startsWith('A. ') && currentQ) {
+                    currentQ.options['A'] = line.substring(3).trim();
+                } else if (line.startsWith('B. ') && currentQ) {
+                    currentQ.options['B'] = line.substring(3).trim();
+                } else if (line.startsWith('C. ') && currentQ) {
+                    currentQ.options['C'] = line.substring(3).trim();
+                } else if (line.startsWith('D. ') && currentQ) {
+                    currentQ.options['D'] = line.substring(3).trim();
+                } else if (line.startsWith('Đáp án:') && currentQ) {
+                    currentQ.answer = line.replace('Đáp án:', '').trim();
+                } else if (currentQ && !currentQ.options['A'] && !line.startsWith('Giải thích') && !line.startsWith('Phần') && !line.startsWith('1..') && !line.startsWith('CÂU HỎI TRẮC NGHIỆM') && !line.startsWith('TEAMDRCAT')) {
+                    currentQ.question += ' ' + line;
+                }
+            }
+            if (currentQ && currentQ.options.A && currentQ.answer) {
+                questions.push(currentQ);
+            }
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(135 * 60);
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+
+            useEffect(() => {
+                const parsed = parseQuizData(rawQuizData);
+                setQuestions(parsed);
+            }, []);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => {
+                        setTimeRemaining(prev => prev - 1);
+                    }, 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    submitQuiz();
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return h + ":" + m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+                return m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(135 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(135 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                setIsPaused(false);
+            };
+
+            const submitQuiz = () => {
+                setAppState('result');
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                setIsPaused(false);
+                
+                // Cuộn mượt mà lên đầu trang để xem điểm
+                setTimeout(() => {
+                    const scrollContainer = document.getElementById('main-scroll-container');
+                    if (scrollContainer) {
+                        scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }, 100);
+            };
+
+            const togglePause = () => {
+                if (appState === 'quiz') {
+                    setIsPaused(!isPaused);
+                }
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) {
+                    newFlagged.delete(currentIndex);
+                } else {
+                    newFlagged.add(currentIndex);
+                }
+                setFlagged(newFlagged);
+            };
+
+            const handleSelectAnswer = (optionKey) => {
+                if (appState !== 'quiz') return;
+                if (answers[currentIndex]) return;
+                setAnswers(prev => ({
+                    ...prev,
+                    [currentIndex]: optionKey
+                }));
+            };
+
+            const calculateScore = () => {
+                let correct = 0;
+                questions.forEach((q, index) => {
+                    if (answers[index] === q.answer) correct++;
+                });
+                return correct;
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-red-50 text-slate-900 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-red-100">
+                            <div className="bg-red-700 p-8 flex flex-col items-center text-white">
+                                <div className="bg-white/20 p-5 rounded-full mb-4">
+                                    <i className="fa-solid fa-file-medical text-5xl text-red-50"></i>
+                                </div>
+                                <h1 className="text-2xl md:text-3xl font-bold text-center mb-2">CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU BỤNG VÀ PHÚC MẠC</h1>
+                                <p className="text-red-100 text-lg font-medium">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div className="bg-blue-100 p-3 rounded-lg text-blue-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div>
+                                            <p className="text-sm text-slate-500 font-medium">Tổng số câu hỏi</p>
+                                            <p className="text-xl font-bold text-slate-800">{questions.length} câu</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div className="bg-orange-100 p-3 rounded-lg text-orange-600"><i className="fa-solid fa-clock text-2xl"></i></div>
+                                        <div>
+                                            <p className="text-sm text-slate-500 font-medium">Thời gian làm bài</p>
+                                            <p className="text-xl font-bold text-slate-800">135 Phút</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-red-50 rounded-xl p-5 mb-8 border border-red-100 flex items-start gap-4 text-red-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm">
+                                        <p className="font-semibold mb-1">Quy định:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Mỗi câu hỏi chỉ có 1 phương án đúng duy nhất.</li>
+                                            <li>Bạn có thể chọn đánh dấu (Flag) những câu chưa chắc chắn để xem lại.</li>
+                                            <li>Hệ thống sẽ tự động thu bài khi hết giờ. Điểm được tính trên số câu đúng.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={startQuiz}
+                                    disabled={questions.length === 0}
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white text-lg font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-red-600/30 flex items-center justify-center gap-3 disabled:opacity-50"
+                                >
+                                    <i className="fa-solid fa-play text-2xl"></i>
+                                    Bắt Đầu Làm Bài Ngay
+                                </button>
+                                <div className="mt-6 text-center text-slate-400 text-sm font-medium">
+                                    TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const isResult = appState === 'result';
+
+            return (
+                <div className="min-h-screen bg-red-50 flex flex-col md:flex-row">
+                    
+                    {showMatrix && (
+                        <div className="fixed inset-0 bg-slate-900/50 z-20 md:hidden" onClick={() => setShowMatrix(false)}></div>
+                    )}
+
+                    <aside className={
+                        "fixed md:sticky top-0 right-0 h-screen w-80 bg-white border-l border-slate-200 shadow-2xl md:shadow-none z-30 " +
+                        "flex flex-col transition-transform duration-300 ease-in-out " +
+                        (showMatrix ? "translate-x-0 " : "translate-x-full md:translate-x-0 ") +
+                        "md:order-2"
+                    }>
+                        <div className="p-5 border-b border-slate-100 bg-white flex justify-between items-center">
+                            <h2 className="font-bold text-slate-800 flex items-center gap-2">
+                                <i className="fa-solid fa-book-open text-xl text-red-600"></i>
+                                Danh sách câu hỏi
+                            </h2>
+                            <button className="md:hidden text-slate-400" onClick={() => setShowMatrix(false)}>
+                                <i className="fa-solid fa-circle-xmark text-2xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div className="flex-1 overflow-y-auto p-4">
+                            <div className="grid grid-cols-5 gap-2">
+                                {questions.map((q, i) => {
+                                    let btnStyle = "bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200";
+                                    const hasAnswered = !!answers[i];
+                                    const isCorrect = answers[i] === q.answer;
+                                    
+                                    if (isResult || hasAnswered) {
+                                        if (!hasAnswered) btnStyle = "bg-slate-100 text-slate-400 border-dashed border-slate-300";
+                                        else if (isCorrect) btnStyle = "bg-green-100 text-green-700 border-green-300";
+                                        else btnStyle = "bg-red-100 text-red-700 border-red-300";
+                                        
+                                        if (currentIndex === i && !isResult) btnStyle += " ring-2 ring-red-500 ring-offset-2";
+                                    } else {
+                                        if (currentIndex === i) btnStyle = "bg-red-600 text-white shadow-md";
+                                    }
+
+                                    if (flagged.has(i)) btnStyle += " ring-2 ring-orange-500 ring-offset-1";
+
+                                    return (
+                                        <button
+                                            key={i}
+                                            onClick={() => {
+                                                setCurrentIndex(i);
+                                                if(window.innerWidth < 768) setShowMatrix(false);
+                                            }}
+                                            className={"h-10 w-full rounded-lg text-sm font-semibold transition-all " + btnStyle}
+                                        >
+                                            {q.id}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="p-5 bg-slate-50 border-t border-slate-200">
+                            {!isResult ? (
+                                <React.Fragment>
+                                    <div className="flex items-center gap-3 text-sm text-slate-600 mb-4 flex-wrap">
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-red-100 border border-red-300"></div> Đã làm</div>
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-slate-100 border border-slate-200"></div> Chưa làm</div>
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-slate-100 ring-2 ring-orange-400"></div> Cờ</div>
+                                    </div>
+                                    <button 
+                                        onClick={submitQuiz}
+                                        className="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                                    >
+                                        <i className="fa-solid fa-paper-plane text-lg"></i> Nộp Bài Thi
+                                    </button>
+                                </React.Fragment>
+                            ) : (
+                                <button 
+                                    onClick={restartQuiz}
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                                >
+                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm Lại Bài Thi
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main id="main-scroll-container" className="flex-1 flex flex-col h-screen overflow-y-auto md:order-1 relative scroll-smooth">
+                        <header className="bg-white px-6 py-4 shadow-sm sticky top-0 z-10 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="bg-red-100 p-2 rounded-lg text-red-700 hidden sm:block">
+                                    <i className="fa-solid fa-file-medical text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h1 className="font-bold text-slate-800 line-clamp-1">CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU BỤNG VÀ PHÚC MẠC</h1>
+                                    <p className="text-xs text-slate-500">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                {!isResult && (
+                                    <React.Fragment>
+                                        <div className="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-full font-mono text-slate-700 border border-slate-200">
+                                            <i className={"fa-solid fa-clock text-lg " + (timeRemaining < 300 ? "text-red-500 animate-pulse" : "text-slate-500")}></i>
+                                            <span className={timeRemaining < 300 ? "text-red-600 font-bold" : "font-semibold"}>
+                                                {formatTime(timeRemaining)}
+                                            </span>
+                                        </div>
+                                        <button 
+                                            onClick={togglePause}
+                                            className={"p-2 rounded-full transition-colors w-10 h-10 flex items-center justify-center border " + (isPaused ? "bg-red-100 text-red-600 border-red-300 animate-pulse" : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200")}
+                                            title={isPaused ? "Tiếp tục" : "Tạm dừng"}
+                                        >
+                                            <i className={"fa-solid " + (isPaused ? "fa-play" : "fa-pause")}></i>
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                <button 
+                                    className="md:hidden bg-red-100 text-red-700 p-2 rounded-lg"
+                                    onClick={() => setShowMatrix(true)}
+                                >
+                                    <i className="fa-solid fa-list-check text-xl"></i>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div className="flex-1 p-4 sm:p-8 max-w-4xl mx-auto w-full">
+                            
+                            {isPaused && appState === 'quiz' ? (
+                                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-12 text-center animate-in fade-in flex flex-col items-center justify-center min-h-[50vh]">
+                                    <div className="bg-red-50 p-6 rounded-full mb-6">
+                                        <i className="fa-solid fa-pause text-5xl text-red-500"></i>
+                                    </div>
+                                    <h2 className="text-2xl font-bold text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                    <p className="text-slate-500 mb-8 max-w-md mx-auto">Thời gian đã được dừng lại. Đề thi được ẩn đi để đảm bảo tính công bằng trong lúc bạn tạm nghỉ.</p>
+                                    <button 
+                                        onClick={togglePause}
+                                        className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-xl flex items-center gap-2 transition-all shadow-lg hover:shadow-red-500/30"
+                                    >
+                                        <i className="fa-solid fa-play text-xl"></i> Tiếp Tục Làm Bài
+                                    </button>
+                                </div>
+                            ) : (
+                                <React.Fragment>
+                                    {isResult && currentIndex === 0 && (
+                                        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 text-center animate-in fade-in slide-in-from-bottom-4">
+                                            <i className="fa-solid fa-shield-halved text-6xl mx-auto text-red-500 mb-4 block"></i>
+                                            <h2 className="text-2xl font-bold text-slate-800 mb-4">Đã Hoàn Thành Bài Thi!</h2>
+                                            
+                                            <div className="mb-8 inline-block bg-gradient-to-r from-red-50 to-orange-50 text-red-800 px-6 py-4 rounded-2xl border border-red-100 shadow-sm">
+                                                <p className="font-bold text-lg">🎉 Chúc mừng bạn đã hoàn thành bài test!</p>
+                                                <p className="text-red-600 font-medium mt-1">Bạn đã rất nỗ lực luyện tập, hãy cố gắng phát huy nhé.</p>
+                                            </div>
+
+                                            <div className="flex justify-center items-end gap-2 mb-6">
+                                                <span className="text-6xl font-black text-red-600">{calculateScore()}</span>
+                                                <span className="text-2xl font-bold text-slate-400 mb-2">/ {questions.length}</span>
+                                            </div>
+                                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 justify-center max-w-2xl mx-auto">
+                                                <div className="text-center bg-green-50 p-3 rounded-xl">
+                                                    <p className="text-sm text-slate-500">Số câu đúng</p>
+                                                    <p className="text-2xl font-bold text-green-600">{calculateScore()}</p>
+                                                </div>
+                                                <div className="text-center bg-red-50 p-3 rounded-xl border border-red-100">
+                                                    <p className="text-sm text-slate-500">Số câu sai</p>
+                                                    <p className="text-2xl font-bold text-red-600">{Object.keys(answers).length - calculateScore()}</p>
+                                                </div>
+                                                <div className="text-center bg-slate-50 p-3 rounded-xl">
+                                                    <p className="text-sm text-slate-500">Chưa làm</p>
+                                                    <p className="text-2xl font-bold text-slate-400">{questions.length - Object.keys(answers).length}</p>
+                                                </div>
+                                                <div className="text-center bg-orange-50 p-3 rounded-xl border border-orange-200">
+                                                    <p className="text-sm text-slate-500">Đã đánh dấu</p>
+                                                    <p className="text-2xl font-bold text-orange-500">{flagged.size}</p>
+                                                </div>
+                                            </div>
+                                            <div className="mt-8 pt-8 border-t border-slate-100">
+                                                <p className="text-slate-600 mb-4 font-medium">Bạn có thể xem giải thích đáp án chi tiết ở bản PDF được TEAMDRCAT biên soạn</p>
+                                                <button 
+                                                    onClick={restartQuiz}
+                                                    className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-bold transition-colors"
+                                                >
+                                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm lại bài thi
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                            {currentQ && (
+                                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                                    <div className="bg-red-50/50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                                        <span className="font-bold text-red-800 text-lg">
+                                            Câu {currentQ.id} <span className="text-red-600/50 font-normal text-sm ml-1">({currentIndex + 1}/{questions.length})</span>
+                                        </span>
+                                        
+                                        <div className="flex items-center gap-3">
+                                            <button 
+                                                onClick={toggleFlag}
+                                                className={"flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors " + (flagged.has(currentIndex) ? "bg-orange-100 text-orange-700 hover:bg-orange-200" : "text-slate-500 hover:bg-slate-100")}
+                                            >
+                                                <i className={"fa-solid fa-flag text-base " + (flagged.has(currentIndex) ? "text-orange-500" : "")}></i> 
+                                                <span className="hidden sm:inline">{flagged.has(currentIndex) ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+                                            </button>
+
+                                            {(isResult || !!answers[currentIndex]) && (
+                                                <span className={"px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1 " + (answers[currentIndex] === currentQ.answer ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>
+                                                    {answers[currentIndex] === currentQ.answer 
+                                                        ? <i className="fa-solid fa-circle-check text-base"></i> 
+                                                        : <i className="fa-solid fa-circle-xmark text-base"></i>}
+                                                    {answers[currentIndex] === currentQ.answer ? 'Chính xác' : 'Sai'}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <div className="p-6 sm:p-8">
+                                        <h3 className="text-xl text-slate-800 font-medium leading-relaxed mb-8">
+                                            {currentQ.question}
+                                        </h3>
+
+                                        <div className="space-y-3">
+                                            {['A', 'B', 'C', 'D'].map(key => {
+                                                if (!currentQ.options[key]) return null;
+                                                
+                                                const isSelected = answers[currentIndex] === key;
+                                                const isCorrectAnswer = currentQ.answer === key;
+                                                
+                                                const hasAnsweredCurrent = !!answers[currentIndex];
+                                                const showResultForThisQuestion = isResult || hasAnsweredCurrent;
+
+                                                let optionClass = "border-slate-200 text-slate-700 hover:border-red-300 hover:bg-slate-50 cursor-pointer";
+                                                
+                                                if (showResultForThisQuestion) {
+                                                    optionClass = "border-slate-200 text-slate-500 opacity-60 cursor-default";
+                                                    if (isCorrectAnswer) {
+                                                        optionClass = "border-green-500 bg-green-50 text-green-800 font-medium ring-1 ring-green-500";
+                                                    } else if (isSelected && !isCorrectAnswer) {
+                                                        optionClass = "border-red-400 bg-red-50 text-red-700 line-through decoration-red-400 decoration-2";
+                                                    }
+                                                } else {
+                                                    if (isSelected) {
+                                                        optionClass = "border-red-500 bg-red-50 text-red-800 ring-1 ring-red-500 font-medium";
+                                                    }
+                                                }
+
+                                                return (
+                                                    <div 
+                                                        key={key}
+                                                        onClick={() => handleSelectAnswer(key)}
+                                                        className={"relative flex items-start gap-4 p-4 rounded-xl border-2 transition-all " + optionClass}
+                                                    >
+                                                        <div className={
+                                                            "shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm " + 
+                                                            (showResultForThisQuestion && isCorrectAnswer ? 'bg-green-500 text-white' : 
+                                                                showResultForThisQuestion && isSelected && !isCorrectAnswer ? 'bg-red-500 text-white' :
+                                                                isSelected && !showResultForThisQuestion ? 'bg-red-500 text-white' : 'bg-slate-100 text-slate-500')
+                                                        }>
+                                                            {key}
+                                                        </div>
+                                                        <div className="flex-1 pt-1 text-base leading-relaxed">
+                                                            {currentQ.options[key]}
+                                                        </div>
+                                                        
+                                                        {showResultForThisQuestion && isCorrectAnswer && (
+                                                            <i className="fa-solid fa-circle-check absolute right-4 top-1/2 -translate-y-1/2 text-green-500 text-2xl"></i>
+                                                        )}
+                                                        {showResultForThisQuestion && isSelected && !isCorrectAnswer && (
+                                                            <i className="fa-solid fa-circle-xmark absolute right-4 top-1/2 -translate-y-1/2 text-red-400 text-2xl"></i>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                                        <button 
+                                            onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
+                                            disabled={currentIndex === 0}
+                                            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-slate-600 hover:bg-slate-200 disabled:opacity-30 transition-colors"
+                                        >
+                                            <i className="fa-solid fa-chevron-left text-xl"></i> <span className="hidden sm:inline">Câu Trước</span>
+                                        </button>
+                                        
+                                        <button 
+                                            onClick={() => setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1))}
+                                            disabled={currentIndex === questions.length - 1}
+                                            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-white bg-red-600 hover:bg-red-700 disabled:opacity-30 transition-colors shadow-md hover:shadow-lg"
+                                        >
+                                            <span className="hidden sm:inline">Câu Tiếp Theo</span> <i className="fa-solid fa-chevron-right text-xl"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {!isResult && currentIndex === questions.length - 1 && (
+                                <div className="mt-8 text-center p-6 bg-blue-50 border border-blue-100 rounded-2xl md:hidden">
+                                    <p className="text-blue-800 mb-4 font-medium">Bạn đã đến câu cuối cùng!</p>
+                                    <button 
+                                        onClick={submitQuiz}
+                                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl flex items-center justify-center gap-2 mx-auto transition-all shadow-lg hover:shadow-blue-500/30"
+                                    >
+                                        <i className="fa-solid fa-paper-plane text-xl"></i> Nộp Bài & Xem Điểm
+                                    </button>
+                                </div>
+                            )}
+                                </React.Fragment>
+                            )}
+                            
+                            <div className="h-12"></div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
